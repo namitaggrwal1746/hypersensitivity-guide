@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Hypersensitivity Reactions — Study Guide</title>
+<meta name="claude:search" content="An interactive study guide to Gell and Coombs hypersensitivity reactions, Types I to IV, for medical pathology. Readers work through topics with diagrams, a comparison table and flashcards, tick a progress checklist with a time-left estimate, and write on the page with a stylus. Light, paper-like textbook style with a lined notes margin.">
+<style>
+:root{
+  --paper:#fbfaf6; --sheet:#ffffff; --ink:#272a31; --muted:#6c707a; --faint:#9aa0a8;
+  --line:#ebe6db; --rule:#e9eef3; --accent:#3d7c76; --accent-soft:#e7f1ef;
+  --t1:#c2577a; --t1s:#fbeef2; --t2:#3f6fb0; --t2s:#edf2fa; --t3:#b5821c; --t3s:#fbf4e3; --t4:#3d8a59; --t4s:#ebf6ef;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%}
+body{padding-top:118px;padding-bottom:110px}
+button{font-family:inherit}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(251,250,246,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 18px 10px;padding-top:max(10px,env(safe-area-inset-top))}
+.tb-row{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto}
+.ring{flex:none;width:58px;height:58px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:650;color:var(--accent)}
+.tb-mid{flex:1;min-width:0}
+.tb-title{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-time{font-size:13.5px;color:var(--muted);margin-top:2px}
+.tb-time b{color:var(--ink);font-weight:650}
+.tb-quote{font-family:var(--serif);font-style:italic;font-size:14px;color:#4c5f5c;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-btns{display:flex;gap:8px;flex:none}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.saved{font-size:12px;color:var(--faint);margin-left:6px}
+
+/* ---------- checklist drawer ---------- */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:340px;max-width:88vw;background:#fff;z-index:60;border-left:1px solid var(--line);transform:translateX(105%);transition:transform .28s ease;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.05)}
+.drawer.open{transform:none}
+.dr-head{padding:18px 18px 10px;padding-top:max(18px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+.dr-head h3{margin:0;font-family:var(--serif);font-size:20px}
+.dr-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.bar{height:6px;background:#eef0ec;border-radius:9px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.dr-list{overflow:auto;padding:6px 8px 30px;flex:1}
+.dr-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px}
+.dr-item:hover{background:#f6f7f4}
+.dr-item input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.dr-item a{flex:1;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.3}
+.dr-item.done a{color:var(--faint);text-decoration:line-through}
+.dr-item small{color:var(--faint);font-size:12px;flex:none}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.scrim{position:fixed;inset:0;background:rgba(30,30,30,.12);z-index:55;display:none}
+.scrim.on{display:block}
+
+/* ---------- ink dock ---------- */
+.dock{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 28px rgba(40,50,45,.12);display:flex;align-items:center;gap:4px;padding:6px 8px}
+.dk{width:40px;height:40px;border-radius:50%;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--ink);position:relative}
+.dk.on{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.sw{width:22px;height:22px;border-radius:50%;display:block}
+.sep{width:1px;height:26px;background:var(--line);margin:0 4px}
+.dk .lbl{position:absolute;bottom:-2px;font-size:8.5px;color:var(--muted);font-weight:600}
+.menu{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:52;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.1);padding:8px;display:none;min-width:270px}
+.menu.on{display:block}
+.menu button{display:block;width:100%;text-align:left;border:none;background:none;padding:11px 12px;border-radius:10px;font-size:15px;cursor:pointer;color:var(--ink)}
+.menu button:hover{background:#f5f6f3}
+.menu .note{font-size:12px;color:var(--muted);padding:6px 12px 8px;line-height:1.4}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#2f3a38;color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;z-index:70;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+
+/* ---------- page (fixed layout, scaled to fit) ---------- */
+#stage{position:relative;margin:0 auto;overflow:hidden}
+#page{position:absolute;top:0;left:0;width:1080px;transform-origin:0 0;padding:26px 30px 40px}
+#ink{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:5}
+.sec{display:grid;grid-template-columns:690px 300px;gap:30px;margin-bottom:26px}
+.main{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:30px 34px 30px;font-size:17px;line-height:1.62;position:relative}
+.margin{border-radius:14px;border:1px dashed #dfe5e9;background:
+  repeating-linear-gradient(to bottom,transparent 0,transparent 33px,var(--rule) 33px,var(--rule) 34px) #fdfefe;position:relative;padding:12px}
+.margin .mlabel{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.margin textarea{width:100%;height:150px;resize:none;border:1px solid #e4e8ec;border-radius:10px;background:rgba(255,255,255,.9);padding:9px 10px;font:15px/1.45 var(--sans);color:var(--ink)}
+.margin textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.margin .hint{font-size:11.5px;color:var(--faint);margin-top:8px;font-style:italic}
+
+.sec-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:3px}
+.sec-head h2{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.25;margin:0;flex:1}
+.meta{font-size:12.5px;color:var(--faint);margin-top:3px;font-family:var(--sans);font-weight:400;letter-spacing:.2px}
+.donebox{flex:none;display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 9px;font-size:13.5px;color:var(--muted);cursor:pointer;user-select:none;-webkit-user-select:none;margin-top:2px}
+.donebox input{width:19px;height:19px;accent-color:var(--accent);margin:0}
+.donebox.checked{background:var(--accent-soft);color:var(--accent);border-color:#cfe3df}
+
+.t1 .num{background:var(--t1s);color:var(--t1)} .t2 .num{background:var(--t2s);color:var(--t2)}
+.t3 .num{background:var(--t3s);color:var(--t3)} .t4 .num{background:var(--t4s);color:var(--t4)}
+.t1 .main{border-top:4px solid var(--t1)} .t2 .main{border-top:4px solid var(--t2)}
+.t3 .main{border-top:4px solid var(--t3)} .t4 .main{border-top:4px solid var(--t4)}
+
+h3{font-family:var(--serif);font-size:20px;margin:22px 0 8px;font-weight:600}
+h4{font-size:15px;margin:16px 0 6px;letter-spacing:.3px;color:#444b55;text-transform:uppercase}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:24px}
+li{margin:4px 0}
+b,strong{font-weight:650}
+.def{font-family:var(--serif);font-size:19px;line-height:1.55;background:#f7f9f6;border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 12px 12px 0;margin:10px 0}
+.box{border-radius:14px;padding:12px 16px;margin:12px 0;font-size:16px;line-height:1.55}
+.box .bt{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;display:block}
+.ana{background:#fff8ec;border:1px solid #f3e3c4} .ana .bt{color:#a8731b}
+.key{background:#eef6f4;border:1px solid #d3e7e2} .key .bt{color:var(--accent)}
+.tip{background:#f3f0fa;border:1px solid #e1dbf0} .tip .bt{color:#6a55a3}
+.warn{background:#fdf0ef;border:1px solid #f1d3cf} .warn .bt{color:#b0453a}
+.tag{display:inline-block;font-size:12.5px;font-weight:650;padding:1px 8px;border-radius:999px;margin:0 2px;vertical-align:1px}
+.tg1{background:var(--t1s);color:var(--t1)} .tg2{background:var(--t2s);color:var(--t2)} .tg3{background:var(--t3s);color:var(--t3)} .tg4{background:var(--t4s);color:var(--t4)}
+.src{font-size:12px;color:var(--faint)}
+.hl{background:linear-gradient(transparent 55%,#fff0b3 55%)}
+
+/* flow */
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:12px 0}
+.node{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.4;text-align:center}
+.node small{display:block;color:var(--muted);font-size:13px}
+.arrow{text-align:center;color:var(--faint);font-size:16px;line-height:1;padding:3px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.phase{border-radius:14px;padding:12px;border:1px solid var(--line)}
+.phase>.ph{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;text-align:center}
+.n1{background:var(--t1s);border-color:#f0d2dd} .n2{background:var(--t2s);border-color:#d5e0f2} .n3{background:var(--t3s);border-color:#efe0bb} .n4{background:var(--t4s);border-color:#cfe7d7}
+
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.4;margin:10px 0}
+th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+th{background:#f6f6f2;font-weight:650}
+.mini td,.mini th{font-size:14.5px}
+
+/* master table */
+.master{font-size:13px}
+.master th,.master td{padding:6px 7px}
+.master thead th{cursor:pointer;text-align:center}
+.master thead th.c1{background:var(--t1s);color:var(--t1)} .master thead th.c2{background:var(--t2s);color:var(--t2)}
+.master thead th.c3{background:var(--t3s);color:var(--t3)} .master thead th.c4{background:var(--t4s);color:var(--t4)}
+.master td.rowh{font-weight:650;background:#fafaf7;width:90px}
+.master.f1 td.k1,.master.f2 td.k2,.master.f3 td.k3,.master.f4 td.k4{background:#fffbe9;box-shadow:inset 0 0 0 2px #f1d98a}
+.master.f1 td.kx:not(.k1),.master.f2 td.kx:not(.k2),.master.f3 td.kx:not(.k3),.master.f4 td.kx:not(.k4){opacity:.35}
+
+/* flashcards */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.flip{height:118px;perspective:800px;cursor:pointer}
+.fi{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.fa,.fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;border:1px solid var(--line);padding:9px 10px;display:flex;flex-direction:column;justify-content:center;font-size:14px;line-height:1.3;text-align:center}
+.fa{background:#fff;font-weight:600}
+.fa small{font-weight:400;color:var(--faint);font-size:11px;margin-top:5px}
+.fb{transform:rotateY(180deg);font-size:12.5px}
+.fb b{font-size:14px;display:block;margin-bottom:3px}
+.fb.y1{background:var(--t1s)} .fb.y2{background:var(--t2s)} .fb.y3{background:var(--t3s)} .fb.y4{background:var(--t4s)} .fb.y34{background:linear-gradient(135deg,var(--t3s),var(--t4s))}
+
+.svgwrap{margin:12px 0;border:1px solid var(--line);border-radius:14px;background:#fcfcfa;padding:6px}
+.svgwrap svg{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:var(--muted);text-align:center;margin:2px 0 4px}
+
+.hero .main{background:linear-gradient(180deg,#ffffff,#fbfdfc)}
+.kicker{font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);font-weight:650}
+.hero h1{font-family:var(--serif);font-size:38px;line-height:1.15;margin:8px 0 4px;font-weight:600}
+.hero .sub{font-family:var(--serif);font-size:19px;color:var(--muted);margin:0 0 14px}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.how div{background:#f7f8f5;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.45}
+.how b{display:block;font-size:14px;margin-bottom:2px}
+.mnemo{font-family:var(--serif);font-size:30px;letter-spacing:6px;text-align:center;margin:6px 0 0}
+.mnemo span{display:inline-block;width:52px;height:52px;line-height:52px;border-radius:12px;margin:0 3px;color:#fff;letter-spacing:0}
+
+/* margin toggled off */
+body.nomargin .margin{visibility:hidden}
+
+@media print{
+  @page{size:A4;margin:10mm}
+  body{padding:0;background:#fff}
+  .topbar,.dock,.drawer,.menu,.scrim,.toast{display:none!important}
+  #stage{width:auto!important;height:auto!important;overflow:visible!important}
+  #page{position:relative!important;transform:none!important;zoom:.66}
+  .main{break-inside:auto}
+  .margin textarea{border:none;background:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<div class="topbar">
+  <div class="tb-row">
+    <div class="ring" title="Progress">
+      <svg width="58" height="58" viewBox="0 0 58 58"><circle cx="29" cy="29" r="24" fill="none" stroke="#e8ece8" stroke-width="5"/><circle id="ringArc" cx="29" cy="29" r="24" fill="none" stroke="#3d7c76" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8"/></svg>
+      <span id="ringPct">0%</span>
+    </div>
+    <div class="tb-mid">
+      <div class="tb-title">Hypersensitivity Reactions <span style="color:var(--faint);font-weight:400">· Immunologic Tissue Injury</span></div>
+      <div class="tb-time" id="timeLine">⏱ Estimating…</div>
+      <div class="tb-quote" id="quoteLine"></div>
+    </div>
+    <div class="tb-btns">
+      <button class="btn primary" id="openList">☑︎ Checklist</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CHECKLIST DRAWER ================= -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer">
+  <div class="dr-head">
+    <h3>Your progress</h3>
+    <p id="drSub">Tick a topic once you can explain it without looking.</p>
+    <div class="bar"><i id="drBar"></i></div>
+  </div>
+  <div class="dr-list" id="drList"></div>
+</aside>
+
+<!-- ================= INK DOCK ================= -->
+<div class="dock" id="dock">
+  <button class="dk on" id="tPen" title="Pen"><span style="font-size:19px">✒︎</span></button>
+  <button class="dk" data-col="#272a31" title="Black"><i class="sw" style="background:#272a31"></i></button>
+  <button class="dk" data-col="#c0392b" title="Red"><i class="sw" style="background:#c0392b"></i></button>
+  <button class="dk" data-col="#2f6fd0" title="Blue"><i class="sw" style="background:#2f6fd0"></i></button>
+  <button class="dk" data-col="#2e8b57" title="Green"><i class="sw" style="background:#2e8b57"></i></button>
+  <span class="sep"></span>
+  <button class="dk" id="tHl" title="Highlighter"><i class="sw" style="background:#ffe066;border-radius:5px;width:24px;height:14px"></i></button>
+  <button class="dk" id="tEr" title="Eraser"><span>⌫</span></button>
+  <button class="dk" id="tUndo" title="Undo"><span>↶</span></button>
+  <span class="sep"></span>
+  <button class="dk" id="tFinger" title="Let finger draw too"><span>☝︎</span><span class="lbl">finger</span></button>
+  <button class="dk" id="tMore" title="More"><span>⋯</span></button>
+</div>
+<div class="menu" id="menu">
+  <button id="mDraw">🖱 Draw with mouse / finger: <b id="mDrawState">off</b></button>
+  <button id="mMargin">📐 Notes margin: <b id="mMarginState">shown</b></button>
+  <button id="mHtml">⬇︎ Download my annotated copy (.html)</button>
+  <button id="mExport">⬇︎ Save a backup of my notes (.json)</button>
+  <button id="mImport">⬆︎ Load a backup</button>
+  <button id="mPrint">🖨 Print / Save as PDF</button>
+  <button id="mClearInk" style="color:#b0453a">🗑 Erase all handwriting</button>
+  <button id="mReset" style="color:#b0453a">↺ Reset ticks & typed notes</button>
+  <div class="note" id="saveNote">Everything auto-saves on this device.</div>
+</div>
+<input type="file" id="fileIn" accept=".json,application/json" style="display:none">
+<div class="toast" id="toast"></div>
+<div class="scrim" id="mscrim" style="z-index:80"></div>
+<div id="modal" style="display:none;position:fixed;z-index:81;left:50%;top:40%;transform:translate(-50%,-50%);background:#fff;border-radius:18px;padding:20px 22px;width:340px;max-width:90vw;box-shadow:0 20px 50px rgba(0,0,0,.15)">
+  <p id="mText" style="margin:0 0 16px;font-size:16px;line-height:1.45"></p>
+  <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" id="mNo">Cancel</button><button class="btn primary" id="mYes" style="background:#b0453a;border-color:#b0453a">Yes, do it</button></div>
+</div>
+<script type="application/json" id="embedded">null</script>
+
+<!-- ================= PAGE ================= -->
+<div id="stage"><div id="page">
+<svg id="ink" xmlns="http://www.w3.org/2000/svg"><g id="hlLayer" style="mix-blend-mode:multiply"></g><g id="penLayer"></g></svg>
+
+<!-- ===== HERO ===== -->
+<section class="sec hero" id="s0" data-title="Start here" data-min="2">
+<div class="main">
+  <div class="kicker">General Pathology · Chapter 5 · Immunopathology · pp. 141–146</div>
+  <h1>Hypersensitivity Reactions</h1>
+  <p class="sub">(Immunologic Tissue Injury) — Gell &amp; Coombs Types I, II, III, IV</p>
+  <div class="mnemo"><span style="background:var(--t1)">A</span><span style="background:var(--t2)">C</span><span style="background:var(--t3)">I</span><span style="background:var(--t4)">D</span></div>
+  <p style="text-align:center;margin-top:6px;color:var(--muted);font-size:15px"><b style="color:var(--t1)">A</b>naphylactic · <b style="color:var(--t2)">C</b>ytotoxic · <b style="color:var(--t3)">I</b>mmune-complex · <b style="color:var(--t4)">D</b>elayed — the four types in order</p>
+  <div class="how">
+    <div><b>✒︎ Write anywhere</b>Apple Pencil writes straight onto the page. Your finger still scrolls and taps as usual.</div>
+    <div><b>📐 Side margin</b>The lined column on the right is for your own notes. Write in it, or type in the box at the top.</div>
+    <div><b>☑︎ Track progress</b>Tick “Learnt” on each topic. The timer at the top counts down the time left.</div>
+    <div><b>💾 Auto-saves</b>Your ink, ticks and typed notes are saved on this iPad. To keep a copy elsewhere, tap ⋯ → <i>Save a backup</i>.</div>
+  </div>
+  <p class="src" style="margin-top:12px">Colour code used throughout: <span class="tag tg1">Type I</span><span class="tag tg2">Type II</span><span class="tag tg3">Type III</span><span class="tag tg4">Type IV</span> — the same colours as Fig. 5.7 in your book.</p>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s0" placeholder="Type here, or write with Pencil on the lines below…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 1 DEFINITION ===== -->
+<section class="sec" id="s1" data-title="What is hypersensitivity?" data-min="5">
+<div class="main">
+  <div class="sec-head"><div class="num">1</div><h2>What is hypersensitivity?<div class="meta">p. 141 · ~5 min</div></h2><label class="donebox"><input type="checkbox" data-done="s1">Learnt</label></div>
+  <div class="def"><b>Hypersensitivity</b> is an <span class="hl">exaggerated or inappropriate immune response</span> which is associated with the <span class="hl">onset of adverse effects on the body</span>.</div>
+  <ul>
+    <li>It is a reaction to an <b>endogenous</b> antigen (from <i>inside</i> the body, e.g., your own DNA or nucleus) <b>or</b> an <b>exogenous</b> antigen (from <i>outside</i>, e.g., pollen, a drug, bacteria).</li>
+    <li>Clinically it shows up as <b>immunologic tissue injury</b>, meaning the tissue is damaged by the immune system itself.</li>
+    <li>Many hypersensitivity reactions are <b>genetically determined</b> or are <b>associated with certain HLA types</b>.</li>
+  </ul>
+  <div class="box ana"><span class="bt">☕ Everyday picture</span>Think of a <b>smoke alarm that goes off every time you make toast</b>. The alarm (the immune system) is working, but it reacts <i>too strongly</i> (exaggerated) or to the <i>wrong thing</i> (inappropriate). The noise itself then becomes the problem (adverse effects / tissue injury).<br>
+  <b>HLA</b> is like the brand of alarm you were born with. Some brands are more trigger-happy, which is why allergies run in families.</div>
+  <h3>The whole chapter on one map</h3>
+  <div class="svgwrap">
+  <svg viewBox="0 0 700 400" font-family="-apple-system,Helvetica,Arial,sans-serif">
+    <g stroke="#cfd6d3" stroke-width="2" fill="none">
+      <path d="M350 200 C260 170 220 110 165 85"/><path d="M350 200 C440 170 480 110 535 85"/>
+      <path d="M350 200 C260 230 220 290 165 315"/><path d="M350 200 C440 230 480 290 535 315"/>
+      <path d="M350 200 L350 40"/><path d="M350 200 L350 362"/>
+    </g>
+    <ellipse cx="350" cy="200" rx="118" ry="54" fill="#e7f1ef" stroke="#3d7c76" stroke-width="2"/>
+    <text x="350" y="192" text-anchor="middle" font-size="17" font-weight="700" fill="#2b5652">HYPERSENSITIVITY</text>
+    <text x="350" y="213" text-anchor="middle" font-size="12.5" fill="#3d7c76">exaggerated / inappropriate</text>
+    <text x="350" y="229" text-anchor="middle" font-size="12.5" fill="#3d7c76">immune response → tissue injury</text>
+    <rect x="248" y="12" width="204" height="40" rx="10" fill="#fff" stroke="#d9ddd7"/>
+    <text x="350" y="30" text-anchor="middle" font-size="12.5" fill="#444">Antigen: endogenous (self)</text>
+    <text x="350" y="45" text-anchor="middle" font-size="12.5" fill="#444">or exogenous (outside)</text>
+    <rect x="248" y="348" width="204" height="40" rx="10" fill="#fff" stroke="#d9ddd7"/>
+    <text x="350" y="366" text-anchor="middle" font-size="12.5" fill="#444">Often genetic /</text>
+    <text x="350" y="381" text-anchor="middle" font-size="12.5" fill="#444">linked to certain HLA types</text>
+    <g><rect x="20" y="45" width="200" height="82" rx="14" fill="#fbeef2" stroke="#c2577a"/>
+      <text x="120" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#c2577a">TYPE I · Anaphylactic</text>
+      <text x="120" y="90" text-anchor="middle" font-size="12.5" fill="#5a3442">IgE on mast cells &amp; basophils</text>
+      <text x="120" y="107" text-anchor="middle" font-size="12.5" fill="#5a3442">within 15–30 min (immediate)</text></g>
+    <g><rect x="480" y="45" width="200" height="82" rx="14" fill="#edf2fa" stroke="#3f6fb0"/>
+      <text x="580" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#3f6fb0">TYPE II · Cytotoxic</text>
+      <text x="580" y="90" text-anchor="middle" font-size="12.5" fill="#2c3f5e">IgG/IgM hit antigens</text>
+      <text x="580" y="107" text-anchor="middle" font-size="12.5" fill="#2c3f5e">ON a cell surface (immediate)</text></g>
+    <g><rect x="20" y="273" width="200" height="82" rx="14" fill="#fbf4e3" stroke="#b5821c"/>
+      <text x="120" y="298" text-anchor="middle" font-size="15" font-weight="700" fill="#b5821c">TYPE III · Immune complex</text>
+      <text x="120" y="318" text-anchor="middle" font-size="12.5" fill="#5b4413">Ag–Ab clumps deposit</text>
+      <text x="120" y="335" text-anchor="middle" font-size="12.5" fill="#5b4413">in tissues (immediate)</text></g>
+    <g><rect x="480" y="273" width="200" height="82" rx="14" fill="#ebf6ef" stroke="#3d8a59"/>
+      <text x="580" y="298" text-anchor="middle" font-size="15" font-weight="700" fill="#3d8a59">TYPE IV · Delayed (DTH)</text>
+      <text x="580" y="318" text-anchor="middle" font-size="12.5" fill="#24513a">T cells, NO antibodies</text>
+      <text x="580" y="335" text-anchor="middle" font-size="12.5" fill="#24513a">24–48 h (delayed)</text></g>
+  </svg></div>
+  <div class="cap">Mind-map: the four types around one definition. Types I–III use antibodies (humoral). Type IV uses T cells (cellular).</div>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s1" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 2 CLASSIFICATION ===== -->
+<section class="sec" id="s2" data-title="Classification: 4 types, immediate vs delayed" data-min="6">
+<div class="main">
+  <div class="sec-head"><div class="num">2</div><h2>Classification — Gell &amp; Coombs, immediate vs delayed<div class="meta">p. 142 · ~6 min</div></h2><label class="donebox"><input type="checkbox" data-done="s2">Learnt</label></div>
+  <p>Based on the <b>underlying immune mechanism</b>, hypersensitivity reactions are of <b>four types</b> (<b>Gell and Coombs classification</b>):</p>
+  <table class="mini">
+    <tr><th style="width:90px">Type</th><th>Name</th></tr>
+    <tr><td><span class="tag tg1">Type I</span></td><td>Anaphylactic (or atopic) hypersensitivity</td></tr>
+    <tr><td><span class="tag tg2">Type II</span></td><td>Antibody-mediated cytotoxic hypersensitivity</td></tr>
+    <tr><td><span class="tag tg3">Type III</span></td><td>Immune complex-mediated hypersensitivity</td></tr>
+    <tr><td><span class="tag tg4">Type IV</span></td><td>Delayed (cell-mediated) hypersensitivity</td></tr>
+  </table>
+  <p>Depending on the <b>speed of onset</b>, the <b>duration</b> and the <b>type of immune response</b> (humoral or cell-mediated), each of the four types may be either <b>immediate</b> or <b>delayed</b>:</p>
+  <div class="cols">
+    <div class="phase n1"><div class="ph" style="color:var(--t1)">1 · Immediate type</div>
+      <ul style="font-size:15px;margin:0">
+        <li>Reaction occurs <b>immediately</b> after the antigen is given, <b>within seconds to minutes</b>.</li>
+        <li>Mediated largely by <b>humoral antibodies</b> (<b>B cell</b>-mediated).</li>
+        <li>Includes <b>Type I, II and III</b>.</li>
+      </ul></div>
+    <div class="phase n4"><div class="ph" style="color:var(--t4)">2 · Delayed type</div>
+      <ul style="font-size:15px;margin:0">
+        <li><b>Slower in onset</b>, develops within <b>24–48 hours</b>, and the effect is <b>prolonged</b>.</li>
+        <li>Mediated by <b>cellular response</b> (<b>T cell</b>-mediated).</li>
+        <li>Includes <b>Type IV</b>.</li>
+      </ul></div>
+  </div>
+  <div class="box ana"><span class="bt">☕ Everyday picture</span><b>Immediate</b> = a <b>doorbell</b>. The antibodies are already made and waiting, so one press and it rings straight away.<br><b>Delayed</b> = <b>calling a repair team</b>. T cells first have to be called in, multiply, and then bring macrophages along, so the effect shows after 1–2 days and lasts a long time.</div>
+  <h3>Timeline graph — when does each reaction show up?</h3>
+  <div class="svgwrap">
+  <svg viewBox="0 0 700 270" font-family="-apple-system,Helvetica,Arial,sans-serif">
+    <line x1="70" y1="225" x2="665" y2="225" stroke="#9aa0a8" stroke-width="1.5"/>
+    <g font-size="11" fill="#6c707a" text-anchor="middle">
+      <line x1="70" y1="221" x2="70" y2="229" stroke="#9aa0a8"/><text x="70" y="243">1 sec</text>
+      <line x1="242" y1="221" x2="242" y2="229" stroke="#9aa0a8"/><text x="242" y="243">1 min</text>
+      <line x1="357" y1="221" x2="357" y2="229" stroke="#9aa0a8"/><text x="357" y="243">15 min</text>
+      <line x1="444" y1="221" x2="444" y2="229" stroke="#9aa0a8"/><text x="444" y="243">2 h</text>
+      <line x1="503" y1="221" x2="503" y2="229" stroke="#9aa0a8"/><text x="503" y="243">8 h</text>
+      <line x1="549" y1="221" x2="549" y2="229" stroke="#9aa0a8"/><text x="549" y="243">24 h</text>
+      <line x1="578" y1="221" x2="578" y2="229" stroke="#9aa0a8"/><text x="583" y="258">48 h</text>
+      <line x1="660" y1="221" x2="660" y2="229" stroke="#9aa0a8"/><text x="660" y="243">14 days</text>
+    </g>
+    <text x="365" y="265" text-anchor="middle" font-size="11" fill="#9aa0a8" font-style="italic">time after exposure to antigen (stretched scale)</text>
+    <g font-size="12">
+      <rect x="70" y="22" width="287" height="22" rx="6" fill="#f3dfe6"/><text x="78" y="37" fill="#7a3550">Immediate type (I, II, III): seconds → minutes</text>
+      <rect x="357" y="58" width="29" height="22" rx="6" fill="#c2577a"/><text x="350" y="73" text-anchor="end" fill="#7a3550" font-weight="600">Type I appears in 15–30 min</text>
+      <rect x="444" y="94" width="105" height="22" rx="6" fill="#f0c3d3"/><text x="438" y="109" text-anchor="end" fill="#7a3550">Type I late phase (some cases) 2–24 h</text>
+      <rect x="461" y="130" width="42" height="22" rx="6" fill="#e3b54f"/><text x="455" y="145" text-anchor="end" fill="#6b4c10">Arthus (local Type III): necrosis in 3–8 h</text>
+      <rect x="549" y="166" width="29" height="22" rx="6" fill="#3d8a59"/><rect x="578" y="166" width="82" height="22" rx="6" fill="#b9dcc6"/>
+      <text x="543" y="181" text-anchor="end" fill="#24513a" font-weight="600">Type IV appears at 24–48 h, may last up to 14 days</text>
+    </g>
+  </svg></div>
+  <div class="cap">Dark bar = when it starts. Light bar = how long it can continue.</div>
+  <div class="box tip"><span class="bt">🧠 Connect the dots</span>Antibodies = <b>B cells</b> = humoral = fast (<b>I, II, III</b>). T cells = cellular = slow (<b>IV</b>). If a question says “no antibodies” or “24–48 h”, the answer is Type IV.</div>
+  <p class="src">The etiology, pathogenesis and examples of all four types are covered below and summarised in Table 5.9 (Topic 18).</p>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s2" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 3 TYPE I DEF ===== -->
+<section class="sec t1" id="s3" data-title="Type I — definition & timing" data-min="4">
+<div class="main">
+  <div class="sec-head"><div class="num">3</div><h2>Type I: Anaphylactic (Atopic) — definition<div class="meta">p. 142 · ~4 min</div></h2><label class="donebox"><input type="checkbox" data-done="s3">Learnt</label></div>
+  <div class="def">Type I hypersensitivity is a state of <span class="hl">rapidly developing</span> or <b>anaphylactic</b> immune response to an antigen (i.e., an <b>allergen</b>) to which the individual is <span class="hl">previously sensitized</span>.</div>
+  <ul>
+    <li><b>Anaphylaxis is the opposite of prophylaxis.</b> <i>Pro-phylaxis</i> means protection. <i>Ana-phylaxis</i> means “against protection”: the immune response harms you instead of protecting you.</li>
+    <li>The reaction appears <b>within 15–30 minutes</b> of exposure to the antigen.</li>
+    <li>In some cases there is a <b>second, late phase reaction</b> after <b>2–24 hours</b>, e.g., <b>allergic rhinitis</b>.</li>
+  </ul>
+  <div class="box ana"><span class="bt">☕ Everyday picture</span>A friend with pollen allergy walks into a garden. <b>Within minutes</b> she is sneezing and has itchy, watery eyes (the immediate phase). By <b>evening</b> her nose is blocked again even though she left the garden hours ago. That second episode is the <b>late phase</b> (2–24 h).<br><b>“Previously sensitized”</b> means the <i>first</i> meeting with pollen caused no symptoms. It only prepared the body. The reaction happens from the <i>second</i> exposure onwards.</div>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s3" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 4 TYPE I ETIOLOGY ===== -->
+<section class="sec t1" id="s4" data-title="Type I — etiology (IgE, genes, pollutants, viruses)" data-min="5">
+<div class="main">
+  <div class="sec-head"><div class="num">4</div><h2>Type I — Etiology<div class="meta">p. 142 · ~5 min</div></h2><label class="donebox"><input type="checkbox" data-done="s4">Learnt</label></div>
+  <p>Type I reaction is mediated by <b>humoral antibodies of IgE type</b>, also called <b>reagin antibodies</b>, made in response to the antigen. Three groups of factors are considered responsible:</p>
+  <div class="cols3">
+    <div class="phase n1"><div class="ph" style="color:var(--t1)">1 · Genetic basis</div><div style="font-size:14.5px;line-height:1.45">
+      <ul style="padding-left:18px;margin:0">
+        <li>The ability to <b>respond to the antigen</b> and to <b>produce IgE</b> are both linked to genes.</li>
+        <li>If <b>both parents</b> are allergic to an antigen, a child has a <b>50% chance</b> of having similar allergies.</li>
+        <li>More evidence: <b>high IgE levels</b> in hypersensitive people, and <b>low levels of suppressor T cells</b> (the cells that keep the immune response in check) in people with certain HLA types (<b>HLA-B8</b>).</li>
+      </ul></div></div>
+    <div class="phase n1"><div class="ph" style="color:var(--t1)">2 · Environmental pollutants</div><div style="font-size:14.5px;line-height:1.45">
+      <p style="margin:0">Pollutants <b>increase mucosal permeability</b> → <b>more allergen enters</b> the body → <b>IgE level rises</b>.</p>
+      <p style="margin:6px 0 0;color:#7a5a20">☕ Like a <b>cracked window</b>: more dust gets into the room, so the housekeeper (immune system) stays on edge.</p></div></div>
+    <div class="phase n1"><div class="ph" style="color:var(--t1)">3 · Concomitant factors</div><div style="font-size:14.5px;line-height:1.45">
+      <p style="margin:0">Besides the allergy itself, Type I reaction may be linked to the <b>simultaneous occurrence of certain viral infections of the upper respiratory tract</b> in a susceptible person.</p>
+      <p style="margin:6px 0 0;color:#7a5a20">☕ e.g., a child with a cold often gets a worse asthma flare.</p></div></div>
+  </div>
+  <div class="box tip"><span class="bt">🧠 Memory hook</span>Remember the causes as <b>Genes, Gases, Germs</b>: genetic basis, pollutants and viral infections. Table 5.9 lists exactly these three for Type I.</div>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s4" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 5 TYPE I PATHOGENESIS ===== -->
+<section class="sec t1" id="s5" data-title="Type I — pathogenesis (sensitization → degranulation)" data-min="9">
+<div class="main">
+  <div class="sec-head"><div class="num">5</div><h2>Type I — Pathogenesis, steps 1–3<div class="meta">pp. 142–143 · Fig. 5.7A · ~9 min</div></h2><label class="donebox"><input type="checkbox" data-done="s5">Learnt</label></div>
+  <p><b>Cells involved:</b> B lymphocytes &amp; plasma cells · mast cells &amp; basophils · neutrophils &amp; eosinophils.</p>
+  <div class="cols">
+    <div class="phase n1"><div class="ph" style="color:var(--t1)">First contact = sensitization</div>
+      <div class="flow">
+        <div class="node">Allergen enters <small>(e.g., pollen)</small></div><div class="arrow">↓</div>
+        <div class="node"><b>Antigen-presenting cells</b> (dendritic cells) present it to <b>naive CD4+ T helper cells</b></div><div class="arrow">↓</div>
+        <div class="node">These are activated and give an excessive response through cytokine-producing <b>T<sub>H</sub>2 cells</b></div><div class="arrow">↓</div>
+        <div class="node">High output of <b>IL-4, IL-5, IL-13</b></div><div class="arrow">↓</div>
+        <div class="node">These act on <b>B cells &amp; plasma cells</b> → excessive, <b>selective</b> synthesis of <b>IgE</b></div><div class="arrow">↓</div>
+        <div class="node">IgE binds the <b>Fc receptors</b> on <b>mast cells &amp; basophils</b> <small>(main effector cells of Type I)</small></div><div class="arrow">↓</div>
+        <div class="node" style="background:#fff3f6;border-color:#e8b8c8"><b>Now “fully sensitized”</b> for the next event</div>
+      </div></div>
+    <div class="phase n1"><div class="ph" style="color:var(--t1)">Second contact = reaction</div>
+      <div class="flow">
+        <div class="node">The <b>same</b> antigen enters again</div><div class="arrow">↓</div>
+        <div class="node">It meets IgE that is <b>firmly bound</b> to Fc receptors on basophils &amp; mast cells</div><div class="arrow">↓</div>
+        <div class="node">This sets off <b>damage to the mast cells &amp; basophils</b>:</div><div class="arrow">↓</div>
+        <div class="node"><b>Membrane lysis</b></div><div class="arrow">↓</div>
+        <div class="node"><b>Influx of sodium and water</b></div><div class="arrow">↓</div>
+        <div class="node" style="background:#fff3f6;border-color:#e8b8c8"><b>Degranulation</b> → mediators released <small>(see Topic 6)</small></div>
+      </div></div>
+  </div>
+  <div class="svgwrap">
+  <svg viewBox="0 0 700 150" font-family="-apple-system,Helvetica,Arial,sans-serif">
+    <!-- mast cell before -->
+    <circle cx="150" cy="78" r="50" fill="#f6e9ee" stroke="#c2577a" stroke-width="2"/>
+    <ellipse cx="150" cy="80" rx="20" ry="15" fill="#8e6fb3"/>
+    <g fill="#b78aa0"><circle cx="120" cy="60" r="5"/><circle cx="178" cy="62" r="5"/><circle cx="125" cy="100" r="5"/><circle cx="175" cy="100" r="5"/><circle cx="150" cy="45" r="5"/></g>
+    <g stroke="#c2577a" stroke-width="3" fill="none">
+      <path d="M150 28 v-12 M150 16 l-7 -8 M150 16 l7 -8"/><path d="M200 78 h12 M212 78 l8 -7 M212 78 l8 7"/><path d="M100 78 h-12 M88 78 l-8 -7 M88 78 l-8 7"/><path d="M150 128 v12 M150 140 l-7 8 M150 140 l7 8"/>
+    </g>
+    <text x="150" y="12" text-anchor="middle" font-size="11" fill="#7a3550"></text>
+    <text x="150" y="148" text-anchor="middle" font-size="12" fill="#7a3550">loaded mast cell: IgE (Y) on Fc receptors</text>
+    <!-- arrow -->
+    <path d="M260 78 H420" stroke="#9aa0a8" stroke-width="2" marker-end="url(#ah)"/>
+    <defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa0a8"/></marker></defs>
+    <text x="340" y="66" text-anchor="middle" font-size="12.5" fill="#444">same allergen again</text>
+    <text x="340" y="98" text-anchor="middle" font-size="12" fill="#6c707a">lysis, Na⁺ &amp; water in</text>
+    <!-- mast cell degranulating -->
+    <circle cx="540" cy="78" r="50" fill="#f6e9ee" stroke="#c2577a" stroke-width="2" stroke-dasharray="6 4"/>
+    <ellipse cx="540" cy="80" rx="20" ry="15" fill="#8e6fb3"/>
+    <g fill="#c2577a"><circle cx="605" cy="40" r="4"/><circle cx="620" cy="70" r="4"/><circle cx="612" cy="105" r="4"/><circle cx="470" cy="38" r="4"/><circle cx="462" cy="80" r="4"/><circle cx="478" cy="118" r="4"/><circle cx="640" cy="88" r="3"/><circle cx="450" cy="58" r="3"/><circle cx="590" cy="132" r="3"/></g>
+    <text x="540" y="148" text-anchor="middle" font-size="12" fill="#7a3550">degranulation: mediators burst out</text>
+  </svg></div>
+  <div class="box ana"><span class="bt">☕ Everyday picture: the mousetrap</span><b>First contact</b> sets mousetraps all around the house. IgE is the spring and the mast cells are the traps. Nothing happens to you yet.<br><b>Second contact</b> is the mouse stepping on a trap. Because the IgE is <i>firmly</i> set, every trap snaps at once (degranulation).</div>
+  <div class="box tip"><span class="bt">🧠 Memory hook</span><b>T<sub>H</sub>2 → IL-4, 5, 13 → IgE.</b> Type I is the <b>T<sub>H</sub>2</b> story. Type IV is the <b>T<sub>H</sub>1</b> story, driven by IL-12 and IFN-γ (Topic 16). Exam questions often contrast the two.</div>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s5" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 6 MEDIATORS ===== -->
+<section class="sec t1" id="s6" data-title="Type I — mediators & their 7 effects" data-min="9">
+<div class="main">
+  <div class="sec-head"><div class="num">6</div><h2>Type I — Mediators and their effects (steps 4–6)<div class="meta">p. 143 · ~9 min</div></h2><label class="donebox"><input type="checkbox" data-done="s6">Learnt</label></div>
+  <div class="cols">
+    <div class="phase n1"><div class="ph" style="color:var(--t1)">Step 4 · Preformed (ready in granules)</div>
+      <p style="font-size:14.5px;margin:0 0 6px">On <b>degranulation</b>, <b>preformed granules</b> are released from mast cells &amp; basophils. They act as mediators of <b>immediate hypersensitivity</b>:</p>
+      <ul style="font-size:14.5px;padding-left:18px;margin:0">
+        <li><b>Biogenic amines</b>: histamine, serotonin (5-HT) <span class="src">(serotonin and 5-HT are the same molecule)</span></li>
+        <li><b>Chemotactic factors of anaphylaxis</b> for neutrophils and eosinophils</li>
+        <li><b>Enzymes</b>: proteases, hydrolases</li>
+        <li><b>Proteoglycans</b>: heparin, chondroitin sulphate</li>
+      </ul></div>
+    <div class="phase n1"><div class="ph" style="color:var(--t1)">Step 5 · Made fresh (de novo)</div>
+      <p style="font-size:14.5px;margin:0 0 6px">On <b>activation</b>, other inflammatory mediators are <b>synthesized de novo</b> (newly made) at the site and released:</p>
+      <ul style="font-size:14.5px;padding-left:18px;margin:0">
+        <li><b>Leukotrienes</b>: C4 and D4</li>
+        <li><b>Prostaglandins</b>: thromboxane A2, prostaglandin D2 and E2</li>
+        <li><b>Platelet activating factor</b> (PAF)</li>
+        <li><b>Cytokines</b>: TNF, IL-1, IL-4</li>
+      </ul></div>
+  </div>
+  <div class="box ana"><span class="bt">☕ Everyday picture: the kitchen</span><b>Preformed</b> mediators are like <b>biscuits in a jar</b>: ready the moment the lid opens. <b>De novo</b> mediators are like <b>cooking a meal</b>: they have to be made after the order comes in, so they arrive later and keep the reaction going.</div>
+  <h3>Step 6 · Effects of all these mediators</h3>
+  <p style="margin-top:0">The released preformed granules and the newly synthesized mediators together cause these 7 effects (with what you would see in a patient):</p>
+  <table class="mini">
+    <tr><th style="width:34px">#</th><th>Effect</th><th>What you see</th></tr>
+    <tr><td>i</td><td><b>Increased vascular permeability</b></td><td>Swelling, hives, fluid leaks out (oedema)</td></tr>
+    <tr><td>ii</td><td><b>Smooth muscle contraction</b></td><td>Bronchospasm causing wheeze; gut cramps</td></tr>
+    <tr><td>iii</td><td><b>Increased nasal and lacrimal secretions</b></td><td>Runny nose, watery eyes</td></tr>
+    <tr><td>iv</td><td><b>Early vasoconstriction followed by vasodilatation</b></td><td>Brief blanching, then redness (flare)</td></tr>
+    <tr><td>v</td><td><b>Increased gastric secretion</b></td><td>Stomach upset</td></tr>
+    <tr><td>vi</td><td><b>Shock</b></td><td>Fall in blood pressure, collapse</td></tr>
+    <tr><td>vii</td><td><b>Increased migration of eosinophils and neutrophils</b> to the site of local injury, and a rise in their blood counts</td><td><b>Eosinophilia</b> and <b>neutrophilia</b> on the blood report</td></tr>
+  </table>
+  <div class="box tip"><span class="bt">🧠 Memory hook: “7 effects, one runny day”</span>Think of a bad allergy day from head to toe: eyes and nose <b>run</b> (iii) → skin <b>reddens</b> (iv) and <b>swells</b> (i) → chest <b>wheezes</b> (ii) → stomach <b>churns</b> (v) → in the worst case <b>shock</b> (vi) → and the blood test shows <b>eosinophils</b> (vii).</div>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s6" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 7 TYPE I EXAMPLES ===== -->
+<section class="sec t1" id="s7" data-title="Type I — examples (systemic & local anaphylaxis)" data-min="7">
+<div class="main">
+  <div class="sec-head"><div class="num">7</div><h2>Examples of Type I reaction<div class="meta">p. 143 · ~7 min</div></h2><label class="donebox"><input type="checkbox" data-done="s7">Learnt</label></div>
+  <p>Manifestations vary in <b>severity and intensity</b>. Type I may appear as a <b>local irritant</b> (skin, nose, throat, lungs, etc.) or, sometimes, as severe and <b>life-threatening anaphylaxis</b>. The common allergens behind local or systemic Type I reactions are:</p>
+  <div class="cols">
+    <div class="phase n1"><div class="ph" style="color:var(--t1)">Systemic anaphylaxis</div>
+      <ol type="i" style="font-size:15px;margin:0;padding-left:22px">
+        <li>Administration of <b>antisera</b>, e.g., anti-tetanus serum (<b>ATS</b>)</li>
+        <li>Administration of <b>drugs</b>, e.g., <b>penicillin</b></li>
+        <li><b>Sting by wasp or bee</b></li>
+      </ol>
+      <p style="font-size:14.5px;margin:8px 0 0"><b>Clinical features:</b> itching, erythema, contraction of respiratory bronchioles, diarrhoea, pulmonary oedema, pulmonary haemorrhage, shock and death.</p></div>
+    <div class="phase n1"><div class="ph" style="color:var(--t1)">Local anaphylaxis</div>
+      <ol type="i" style="font-size:14.5px;margin:0;padding-left:22px">
+        <li><b>Hay fever</b> (seasonal allergic rhinitis): pollen sensitization of the <b>conjunctiva and nasal passages</b></li>
+        <li><b>Bronchial asthma</b>: allergy to inhaled allergens like <b>house dust</b></li>
+        <li><b>Food allergies</b> to ingested allergens like <b>fish, cow’s milk, eggs</b>, etc.</li>
+        <li><b>Cutaneous anaphylaxis</b>: antigen contacts the skin, giving <b>urticaria, wheal and flare</b></li>
+        <li><b>Angioedema</b>: an <b>autosomal dominant inherited</b> disorder with <b>laryngeal oedema</b> and oedema of the <b>eyelids, lips, tongue and trunk</b></li>
+      </ol></div>
+  </div>
+  <div class="box ana"><span class="bt">☕ Everyday pictures</span>• Hospitals give a small <b>test dose of penicillin</b> or ATS before the full injection. That is a check for <i>systemic</i> Type I.<br>• <b>Wheal and flare</b> looks like a <b>mosquito bite</b>: a raised pale bump (wheal) with a red ring around it (flare).<br>• <b>Systemic vs local</b>: the bee sting example is systemic when the whole body reacts (shock). An itchy bump only at the sting site would be local.</div>
+  <div class="box warn"><span class="bt">⚠︎ Don’t mix up</span>Hay fever affects <b>eyes and nose</b>. Asthma is <b>inhaled house dust</b> affecting the lungs. Angioedema is the <b>inherited</b> one (autosomal dominant), and <b>laryngeal oedema</b> is its danger point.</div>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s7" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 8 TYPE II DEF ===== -->
+<section class="sec t2" id="s8" data-title="Type II — definition & who participates" data-min="5">
+<div class="main">
+  <div class="sec-head"><div class="num">8</div><h2>Type II: Antibody-mediated (Cytotoxic) — definition<div class="meta">p. 143 · ~5 min</div></h2><label class="donebox"><input type="checkbox" data-done="s8">Learnt</label></div>
+  <div class="def">Type II (antibody-mediated) reaction is a <b>humoral response</b> by antibodies that <span class="hl">attack cell-surface antigens on specific cells and tissues</span> and cause <b>lysis of the target cells</b>.</div>
+  <ul>
+    <li>The antibodies may be against <b>normal cells and tissues</b> (<b>autoantibodies</b>) or against <b>exogenous antigens</b> (e.g., <b>drug metabolites, microbial products</b>).</li>
+  </ul>
+  <h4>Etiology &amp; pathogenesis: who takes part</h4>
+  <div class="cols">
+    <div class="node" style="text-align:left"><b>Main antibodies:</b> <span class="tag tg2">IgG</span> and <span class="tag tg2">IgM</span> class</div>
+    <div class="node" style="text-align:left"><b>Participants:</b> complement system, tissue macrophages, platelets, natural killer (NK) cells, neutrophils, eosinophils</div>
+  </div>
+  <p>Different settings use <b>separate mechanisms</b>: (1) opsonization &amp; phagocytosis, (2) ADCC, (3) antibody-mediated cellular dysfunction. These are covered in the next topic.</p>
+  <div class="box ana"><span class="bt">☕ Everyday picture</span>Type II is like <b>putting a “condemned” sticker on one particular house</b>. The antibody sticks straight onto a <i>specific</i> cell (a red cell, a platelet, the thyroid), and that cell is destroyed or disrupted. That is why it is called <b>cytotoxic</b>: cyto = cell, toxic = poison.</div>
+  <div class="svgwrap">
+  <svg viewBox="0 0 700 170" font-family="-apple-system,Helvetica,Arial,sans-serif">
+    <text x="175" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#3f6fb0">TYPE II: antigen is ON a cell</text>
+    <circle cx="175" cy="92" r="48" fill="#f7d7d7" stroke="#c46" stroke-width="1.5"/><circle cx="175" cy="92" r="22" fill="#f1c0c0"/>
+    <g stroke="#3f6fb0" stroke-width="3" fill="none">
+      <path d="M175 44 v-12 l-7 -8 M175 32 l7 -8"/><path d="M223 92 h12 l8 -7 M235 92 l8 7"/><path d="M127 92 h-12 l-8 -7 M115 92 l-8 7"/><path d="M209 58 l9 -9 l1 -10 M218 49 l10 -1"/><path d="M141 126 l-9 9 l-10 1 M132 135 l-1 10"/>
+    </g>
+    <text x="175" y="162" text-anchor="middle" font-size="12" fill="#2c3f5e">antibody binds the cell itself → that cell dies</text>
+    <line x1="350" y1="20" x2="350" y2="160" stroke="#e5e5e0"/>
+    <text x="525" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#b5821c">TYPE III: antigen floats free</text>
+    <path d="M380 110 Q525 150 670 110" stroke="#c9a96b" stroke-width="10" fill="none" stroke-linecap="round" opacity=".55"/>
+    <g fill="#e3b54f" stroke="#b5821c"><circle cx="440" cy="60" r="8"/><circle cx="520" cy="50" r="8"/><circle cx="600" cy="66" r="8"/><circle cx="560" cy="122" r="8"/><circle cx="480" cy="120" r="8"/></g>
+    <g stroke="#3f6fb0" stroke-width="2.5" fill="none"><path d="M440 60 l10 -10 M520 50 l-10 -10 M600 66 l10 -8 M560 122 l8 -10 M480 120 l-9 -10"/></g>
+    <text x="525" y="162" text-anchor="middle" font-size="12" fill="#5b4413">Ag–Ab clumps form in blood and get stuck in vessel walls</text>
+  </svg></div>
+  <div class="cap">The key difference between II and III is <b>where the antigen sits</b>.</div>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s8" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 9 TYPE II MECHANISMS ===== -->
+<section class="sec t2" id="s9" data-title="Type II — 3 mechanisms (opsonization, ADCC, dysfunction)" data-min="10">
+<div class="main">
+  <div class="sec-head"><div class="num">9</div><h2>Type II — The three mechanisms<div class="meta">p. 143 · Fig. 5.7B · ~10 min</div></h2><label class="donebox"><input type="checkbox" data-done="s9">Learnt</label></div>
+  <div class="svgwrap">
+  <svg viewBox="0 0 700 220" font-family="-apple-system,Helvetica,Arial,sans-serif">
+    <g font-size="13" font-weight="700" fill="#3f6fb0" text-anchor="middle"><text x="117" y="20">1 · Opsonization</text><text x="350" y="20">2 · ADCC</text><text x="583" y="20">3 · Cell dysfunction</text></g>
+    <!-- 1 -->
+    <circle cx="85" cy="100" r="34" fill="#f7d7d7" stroke="#c46"/>
+    <g stroke="#3f6fb0" stroke-width="2.5" fill="none"><path d="M85 66 v-9 l-5 -6 M85 57 l5 -6"/><path d="M119 100 h9 l6 -5 M128 100 l6 5"/><path d="M85 134 v9 l-5 6 M85 143 l5 6"/></g>
+    <g fill="#e08a3c"><circle cx="61" cy="76" r="5"/><circle cx="58" cy="122" r="5"/></g>
+    <text x="40" y="70" font-size="10.5" fill="#b0621c">C3b</text>
+    <path d="M165 75 q40 -10 45 25 q5 40 -40 40 q-25 0 -20 -20 q-15 -20 15 -45z" fill="#dfe8f6" stroke="#3f6fb0"/>
+    <text x="190" y="160" text-anchor="middle" font-size="11" fill="#2c3f5e">macrophage</text>
+    <text x="117" y="185" text-anchor="middle" font-size="11.5" fill="#444">IgG/IgM + C3b “coat” the cell</text>
+    <text x="117" y="201" text-anchor="middle" font-size="11.5" fill="#444">→ eaten, or punched by MAC</text>
+    <!-- 2 -->
+    <rect x="260" y="140" width="180" height="12" fill="#d8b4a6"/><text x="350" y="168" text-anchor="middle" font-size="11" fill="#7d5a4c">basement membrane / matrix</text>
+    <g stroke="#3f6fb0" stroke-width="2.5" fill="none"><path d="M290 140 v-12 l-6 -7 M290 128 l6 -7"/><path d="M330 140 v-12 l-6 -7 M330 128 l6 -7"/><path d="M370 140 v-12 l-6 -7 M370 128 l6 -7"/><path d="M410 140 v-12 l-6 -7 M410 128 l6 -7"/></g>
+    <circle cx="350" cy="72" r="26" fill="#efe6f7" stroke="#8a6bb5"/><text x="350" y="76" text-anchor="middle" font-size="10.5" fill="#5b3f86">PMN / NK</text>
+    <g fill="#b07ad6"><circle cx="322" cy="104" r="3"/><circle cx="342" cy="112" r="3"/><circle cx="366" cy="108" r="3"/><circle cx="382" cy="100" r="3"/></g>
+    <text x="350" y="185" text-anchor="middle" font-size="11.5" fill="#444">recruited cells release enzymes</text>
+    <text x="350" y="201" text-anchor="middle" font-size="11.5" fill="#444">(proteases) → tissue destroyed</text>
+    <!-- 3 -->
+    <rect x="500" y="120" width="170" height="20" rx="4" fill="#f3e2c6"/>
+    <rect x="535" y="98" width="12" height="24" fill="#4a8f5f"/><rect x="615" y="98" width="12" height="24" fill="#4a8f5f"/>
+    <g stroke="#3f6fb0" stroke-width="2.5" fill="none"><path d="M541 98 v-10 l-6 -7 M541 88 l6 -7"/><path d="M621 98 v-10 l-6 -7 M621 88 l6 -7"/></g>
+    <text x="541" y="64" text-anchor="middle" font-size="11" fill="#b0453a">✕ BLOCK</text><text x="541" y="77" text-anchor="middle" font-size="10" fill="#666">(myasthenia)</text>
+    <text x="621" y="64" text-anchor="middle" font-size="11" fill="#2e8b57">↑ STIMULATE</text><text x="621" y="77" text-anchor="middle" font-size="10" fill="#666">(Graves)</text>
+    <text x="583" y="185" text-anchor="middle" font-size="11.5" fill="#444">antibody sits on a receptor</text>
+    <text x="583" y="201" text-anchor="middle" font-size="11.5" fill="#444">→ function changes, no lysis</text>
+  </svg></div>
+
+  <h3>1 · Opsonization and phagocytosis</h3>
+  <ol type="i">
+    <li>Target cells coated with <b>IgG and IgM</b> on their surface activate the <b>classical pathway of complement</b>, which generates <b>opsonins C3b and C4b</b>.</li>
+    <li>Phagocytes carry receptors for these products: <b>Fc receptors</b> to recognise and bind the IgG coating the target cell, and receptors that bind <b>C3b and C4b</b>. Net result: <b>destruction of the target cell</b>.</li>
+    <li>The antigen–antibody complex also activates complement and generates the <b>membrane attack complex (C5b–C9)</b>, which attacks and destroys the target cell <b>directly</b>.</li>
+    <li>The destroyed target cells are <b>phagocytosed by macrophages</b>.</li>
+  </ol>
+  <div class="box ana"><span class="bt">☕ Everyday picture</span><b>Opsonin</b> comes from Greek for <i>“to prepare food”</i>. C3b/C4b are like <b>ketchup poured on the cell</b>, so the macrophage happily eats it. The <b>MAC (C5b–C9)</b> is a <b>hole-punch</b> that bursts the cell directly.</div>
+
+  <h3>2 · Antibody-dependent cellular cytotoxicity (ADCC)</h3>
+  <ol type="i">
+    <li>Antibodies may be deposited on <b>fixed tissue sites</b> such as the <b>basement membrane</b> or <b>extracellular matrix</b>.</li>
+    <li>This triggers complement activation, producing <b>C3b and C5a</b>, which <b>recruit polymorphs and monocytes</b>.</li>
+    <li>Activated <b>monocytes, polymorphs and NK cells</b> release <b>lysosomal enzymes</b> such as proteases, destroying the target cell and its components, e.g., in <b>glomerulonephritis</b>.</li>
+  </ol>
+  <div class="box ana"><span class="bt">☕ Everyday picture</span>The wall (basement membrane) can’t be “eaten”, so the antibody <b>tags the wall and calls in a demolition crew</b>. Polymorphs, monocytes and NK cells arrive and dissolve it with enzymes.</div>
+
+  <h3>3 · Antibody-mediated cellular dysfunction</h3>
+  <ol type="i">
+    <li>Antibodies against <b>cell-surface receptors</b> <b>disrupt cellular function</b> rather than causing cell injury or inflammation.</li>
+    <li>The disruption may <b>impair</b> function or may <b>stimulate</b> it:
+      <ul><li><b>Myasthenia gravis</b>: antibodies against <b>acetylcholine receptors</b> in skeletal muscle <b>block the neuromuscular junction</b> → <b>muscle weakness</b>.</li>
+      <li><b>Graves’ disease</b>: a <b>stimulatory</b> antibody against the <b>TSH</b> receptor → <b>hyperthyroidism</b>.</li></ul></li>
+  </ol>
+  <div class="box ana"><span class="bt">☕ Everyday picture</span>Myasthenia = <b>chewing gum stuck in a keyhole</b>: the real key (acetylcholine) can’t get in, so the muscle won’t “start”.<br>Graves = a <b>doorbell button jammed in</b>: the thyroid keeps getting the “make hormone!” signal non-stop.</div>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s9" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 10 TYPE II EX BLOOD ===== -->
+<section class="sec t2" id="s10" data-title="Type II — examples: blood cells" data-min="7">
+<div class="main">
+  <div class="sec-head"><div class="num">10</div><h2>Type II examples — 1. Cytotoxic antibodies to blood cells<div class="meta">pp. 144–145 · ~7 min</div></h2><label class="donebox"><input type="checkbox" data-done="s10">Learnt</label></div>
+  <p>Type II examples mainly involve <b>blood cells</b>, plus some other body cells and tissues. The blood cell examples are more common:</p>
+  <table class="mini">
+    <tr><th style="width:34px">#</th><th style="width:190px">Disease</th><th>What the antibody does</th></tr>
+    <tr><td>i</td><td><b>Autoimmune haemolytic anaemia</b></td><td>Red cell injury by <b>autoantibodies</b> reacting with antigens on the <b>red cell membrane</b>. The <b>antiglobulin test (direct Coombs test)</b> detects antibody on the red cell surface (book p. 330).</td></tr>
+    <tr><td>ii</td><td><b>Transfusion reactions</b></td><td>Caused by <b>incompatible or mismatched</b> blood transfusion.</td></tr>
+    <tr><td>iii</td><td><b>Haemolytic disease of the newborn</b> (erythroblastosis fetalis)</td><td>Fetal red cells are destroyed by <b>maternal isoantibodies crossing the placenta</b>.</td></tr>
+    <tr><td>iv</td><td><b>Immune thrombocytopenic purpura (ITP)</b></td><td>Immunologic destruction of <b>platelets</b> by autoantibodies reacting with surface components of normal platelets.</td></tr>
+    <tr><td>v</td><td><b>Leukopenia with agranulocytosis</b></td><td>May be caused by autoantibodies to <b>leucocytes</b>, destroying them.</td></tr>
+    <tr><td>vi</td><td><b>Drug-induced cytotoxic antibodies</b></td><td>Formed after certain drugs like <b>penicillin, methyldopa, rifampicin</b>, etc. The drug or its metabolite acts as a <b>hapten</b> binding to the surface of blood cells. Antibodies then combine with it and destroy the cells.</td></tr>
+  </table>
+  <div class="box ana"><span class="bt">☕ Everyday pictures</span>• <b>Hapten</b> = a small <b>sticker</b>. On its own it is too small to bother the immune system, but stuck onto a red cell it makes the whole cell look foreign and the cell gets “towed away”.<br>• <b>Transfusion reaction</b> = giving the wrong blood group: the recipient’s antibodies attack the donor red cells. This is why cross-matching is done.<br>• <b>Erythroblastosis fetalis</b>: the mother’s antibodies cross the placenta and attack the baby’s red cells.</div>
+  <div class="box tip"><span class="bt">🧠 Connect the dots</span>All the blood components get targeted: <b>RBC</b> (AIHA, transfusion, HDN), <b>platelets</b> (ITP), <b>WBC</b> (agranulocytosis), plus <b>drugs as haptens</b>. Penicillin appears in <b>Type I</b> (anaphylaxis) <i>and</i> <b>Type II</b> (hapten). The drug is the same, but the mechanism is different.</div>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s10" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 11 TYPE II EX TISSUE ===== -->
+<section class="sec t2" id="s11" data-title="Type II — examples: tissue components" data-min="8">
+<div class="main">
+  <div class="sec-head"><div class="num">11</div><h2>Type II examples — 2. Cytotoxic antibodies to tissue components<div class="meta">p. 145 · ~8 min</div></h2><label class="donebox"><input type="checkbox" data-done="s11">Learnt</label></div>
+  <p>Cellular injury may be caused by <b>autoantibodies reacting with some components of tissue cells</b> in certain diseases:</p>
+  <table class="mini">
+    <tr><th style="width:34px">#</th><th style="width:170px">Disease</th><th style="width:170px">Antibody against</th><th>Result</th></tr>
+    <tr><td>i</td><td><b>Graves’ disease</b> (primary hyperthyroidism)</td><td>TSH receptor (thyroid autoantibody)</td><td>Thyroid <b>hyperfunction and proliferation</b></td></tr>
+    <tr><td>ii</td><td><b>Myasthenia gravis</b></td><td>Acetylcholine receptors of skeletal muscle</td><td>Blocks neuromuscular transmission at the <b>motor endplate</b> → <b>muscle weakness</b></td></tr>
+    <tr><td>iii</td><td><b>Male sterility</b></td><td>Spermatozoa (anti-sperm antibody)</td><td><b>Impaired motility</b> + cellular injury</td></tr>
+    <tr><td>iv</td><td><b>Type 1 diabetes mellitus</b></td><td>Islet cells (islet cell autoantibodies)</td><td>Reaction against islet cell tissue</td></tr>
+    <tr><td>v</td><td><b>Pernicious anaemia</b></td><td>Intrinsic factor</td><td><b>Abnormal erythropoiesis</b> and anaemia</td></tr>
+    <tr><td>vi</td><td><b>Hyperacute rejection</b></td><td>Donor antigen</td><td>Transplanted organ rejected</td></tr>
+    <tr><td>vii</td><td><b>Some forms of glomerulonephritis</b></td><td>Glomerular components</td><td>Antibody-mediated cell injury</td></tr>
+    <tr><td>viii</td><td><b>Goodpasture syndrome</b></td><td>Basement membrane of <b>renal glomeruli</b> and <b>lung alveoli</b></td><td><b>Nephritis</b> + <b>pulmonary haemorrhages</b></td></tr>
+    <tr><td>ix</td><td><b>Rheumatic heart disease</b></td><td>Streptococcal antigen</td><td>Main features: <b>carditis</b> and <b>arthritis</b></td></tr>
+    <tr><td>x</td><td><b>Pemphigus vulgaris</b></td><td><b>Epidermal cadherin</b> (at intercellular junctions of epidermal cells)</td><td><b>Bullae</b> (blisters) on the skin</td></tr>
+  </table>
+  <div class="box ana"><span class="bt">☕ Everyday pictures</span>• <b>Pemphigus</b>: cadherin is the <b>glue between bricks</b> (skin cells). Dissolve the glue and the layers separate, forming blisters (bullae).<br>• <b>Goodpasture</b>: kidneys and lungs share a similar basement membrane, so <b>one antibody hits both</b>: blood in urine <i>and</i> coughing blood.<br>• <b>Pernicious anaemia</b>: intrinsic factor is the “ticket” that lets vitamin B12 get absorbed. If antibodies block the ticket, red cells can’t be made properly.</div>
+  <div class="box tip"><span class="bt">🧠 Memory hook</span>Ten tissue examples: <b>“Grave Myasthenic Men Type-1 Pernicious; Hyper-Glomerular Good Rheumatic Pemphigus.”</b> Read it as a silly sentence a few times and the order sticks.</div>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s11" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 12 TYPE III DEF ===== -->
+<section class="sec t3" id="s12" data-title="Type III — definition & antigens" data-min="5">
+<div class="main">
+  <div class="sec-head"><div class="num">12</div><h2>Type III: Immune complex-mediated — definition<div class="meta">p. 145 · ~5 min</div></h2><label class="donebox"><input type="checkbox" data-done="s12">Learnt</label></div>
+  <div class="def">Type III reactions result from <span class="hl">deposition of antigen–antibody complexes on tissues</span>, followed by <b>activation of the complement system</b> and an <b>inflammatory reaction</b>, resulting in <b>cell injury</b>.</div>
+  <div class="flow" style="flex-direction:row;align-items:center;gap:6px">
+    <div class="node n3" style="flex:1">Ag + Ab form <b>complexes</b></div><div class="arrow">→</div>
+    <div class="node n3" style="flex:1"><b>Deposit</b> on tissues</div><div class="arrow">→</div>
+    <div class="node n3" style="flex:1"><b>Complement</b> activated</div><div class="arrow">→</div>
+    <div class="node n3" style="flex:1"><b>Inflammation</b></div><div class="arrow">→</div>
+    <div class="node n3" style="flex:1"><b>Cell injury</b></div>
+  </div>
+  <h4>Etiology &amp; pathogenesis</h4>
+  <ul>
+    <li>Type III is <b>not tissue specific</b>. It occurs when Ag–Ab complexes are formed <b>in circulation</b>, and less often <b>locally in situ</b>.</li>
+    <li>The antigen may be <b>exogenous</b> or <b>endogenous</b>:</li>
+  </ul>
+  <div class="cols">
+    <div class="phase n3"><div class="ph" style="color:var(--t3)">1 · Exogenous antigens</div>
+      <ol type="i" style="font-size:14.5px;margin:0;padding-left:22px">
+        <li><b>Low-grade microbial infection</b> with bacteria or viruses that stimulates a <b>somewhat weak antibody response</b></li>
+        <li><b>Extrinsic environmental antigen inhaled into the lungs</b>, e.g., antigens from <b>moulds, plants or animals</b></li>
+      </ol></div>
+    <div class="phase n3"><div class="ph" style="color:var(--t3)">2 · Endogenous antigens</div>
+      <p style="font-size:14.5px;margin:0">Immune complexes formed by <b>autoantibodies against self-antigens</b>, e.g., against the <b>nucleus</b> or <b>immunoglobulin</b>.</p></div>
+  </div>
+  <p><b>Participants:</b> <span class="tag tg3">IgG</span><span class="tag tg3">IgM</span> antibodies, <b>neutrophils</b>, <b>mast cells</b> and <b>complement</b>.</p>
+  <p>Whatever the antigen, the mechanism depends on whether the complexes are formed <b>in circulation</b> (A) or <b>locally in situ</b> (B). See Topic 13.</p>
+  <div class="box ana"><span class="bt">☕ Everyday picture</span>Type II was a sniper aiming at one house. <b>Type III is mud splatter</b>: antigen and antibody clump together <i>in the blood</i>, and the mud lands wherever the flow drops it. The tissue hurt is an <b>innocent bystander</b>. That is why Type III is <b>not tissue specific</b>.</div>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s12" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 13 TYPE III MECH ===== -->
+<section class="sec t3" id="s13" data-title="Type III — circulating vs local (Arthus)" data-min="9">
+<div class="main">
+  <div class="sec-head"><div class="num">13</div><h2>Type III — A. Circulating vs B. Local (Arthus)<div class="meta">p. 145 · Fig. 5.7C · ~9 min</div></h2><label class="donebox"><input type="checkbox" data-done="s13">Learnt</label></div>
+  <h3>A · Circulating immune complex-mediated cell injury</h3>
+  <ol type="i">
+    <li>Immune complexes form <b>in circulation</b> when <b>soluble or insoluble antigen</b> meets <b>soluble antibody</b>.</li>
+    <li>Generally, <b>larger</b> complexes have an <b>excess of antibodies</b> and are readily removed by the <b>mononuclear phagocyte system</b>. <b>Small and intermediate-sized</b> complexes have an <b>excess of antigens</b> and cause <b>maximum damage</b> by getting deposited in tissues.</li>
+    <li>Preferred deposit sites are tissues where <b>blood is filtered continuously</b>, e.g., <b>kidneys</b> (urine formation), <b>heart</b>, <b>serosal surfaces</b>, <b>small blood vessels</b>.</li>
+    <li>Deposited complexes trigger an <b>inflammatory reaction by complement activation</b>, the same way as in Type II.</li>
+    <li>Because only these selected tissues receive deposits, the manifestations are <b>nephritis, arthritis, vasculitis</b>, etc.</li>
+  </ol>
+  <div class="svgwrap">
+  <svg viewBox="0 0 700 220" font-family="-apple-system,Helvetica,Arial,sans-serif">
+    <line x1="70" y1="180" x2="660" y2="180" stroke="#9aa0a8"/><line x1="70" y1="180" x2="70" y2="30" stroke="#9aa0a8"/>
+    <text x="30" y="105" font-size="12" fill="#6c707a" transform="rotate(-90 30 105)" text-anchor="middle">tissue damage</text>
+    <rect x="110" y="50" width="120" height="130" rx="8" fill="#e3b54f"/>
+    <rect x="290" y="62" width="120" height="118" rx="8" fill="#ebc670"/>
+    <rect x="470" y="150" width="120" height="30" rx="8" fill="#e8e1cf"/>
+    <g font-size="13" text-anchor="middle" fill="#5b4413"><text x="170" y="198">Small</text><text x="350" y="198">Intermediate</text><text x="530" y="198">Large</text></g>
+    <g font-size="11.5" text-anchor="middle" fill="#6b4c10"><text x="170" y="40">antigen excess → DEPOSIT</text><text x="350" y="52">antigen excess → DEPOSIT</text><text x="530" y="126">antibody excess</text><text x="530" y="140">→ cleared by MPS</text></g>
+    <text x="365" y="215" text-anchor="middle" font-size="11.5" fill="#9aa0a8" font-style="italic">size of immune complex</text>
+  </svg></div>
+  <div class="cap">Small and intermediate complexes do the damage. Large ones are swept away.</div>
+  <div class="box ana"><span class="bt">☕ Everyday picture: the tea strainer</span>Kidneys, joints, heart and small vessels are <b>strainers</b> that blood keeps passing through. <b>Big lumps</b> are easy for the cleaning crew (the mononuclear phagocyte system) to pick up. <b>Fine grit</b> (small and intermediate complexes) slips past the crew and <b>clogs the strainer</b>. That is where inflammation starts: <b>kidney → nephritis, joint → arthritis, vessel → vasculitis</b>.</div>
+
+  <h3>B · Local immune complex-mediated cell injury (Arthus reaction)</h3>
+  <p>Less often, immune complexes form <b>locally</b>, often in the <b>skin</b>. This localized immune complex tissue injury is called the <b>Arthus reaction</b>.</p>
+  <p><b>First described:</b> an antigen was injected into a rabbit that was <b>already immunized</b> and had <b>abundant circulating antibodies</b>. The result was a localized reaction followed by <b>tissue necrosis within 3–8 hours</b>.</p>
+  <div class="flow">
+    <div class="node n3">Person is <b>already immunized</b> with <b>abundant circulating antibodies</b> against an antigen</div><div class="arrow">↓</div>
+    <div class="node n3"><b>Intracutaneous injection</b> of the <b>same antigen</b></div><div class="arrow">↓</div>
+    <div class="node n3">Antigen enters the <b>vessel wall</b> → combines with circulating antibody → <b>local immune complex</b></div><div class="arrow">↓</div>
+    <div class="node n3">Most common site is the <b>skin</b>: <b>oedema, haemorrhage and tissue necrosis within a few hours</b></div>
+  </div>
+  <div class="box ana"><span class="bt">☕ Everyday picture</span>If a tetanus booster is given again <b>too soon</b> to someone who already has lots of antibodies, the arm can become very red, swollen and sore a few hours later. That is an Arthus-type local reaction: antigen meets plenty of antibody <i>right there</i> in the skin vessels.</div>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s13" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 14 TYPE III EX ===== -->
+<section class="sec t3" id="s14" data-title="Type III — examples" data-min="6">
+<div class="main">
+  <div class="sec-head"><div class="num">14</div><h2>Examples of Type III reaction<div class="meta">pp. 145–146 · ~6 min</div></h2><label class="donebox"><input type="checkbox" data-done="s14">Learnt</label></div>
+  <table class="mini">
+    <tr><th style="width:34px">#</th><th style="width:210px">Disease</th><th>Antigen / key point</th></tr>
+    <tr><td>i</td><td><b>Immune complex glomerulonephritis</b></td><td>Antigen may be the <b>GBM</b> or <b>exogenous agents</b> (e.g., streptococcal antigen), e.g., <b>post-streptococcal GN</b></td></tr>
+    <tr><td>ii</td><td><b>SLE</b></td><td><b>Nuclear antigen</b> (DNA, RNA); <b>anti-nuclear</b> and <b>anti-DNA</b> autoantibodies are formed</td></tr>
+    <tr><td>iii</td><td><b>Rheumatoid arthritis</b></td><td><b>Nuclear antigen</b></td></tr>
+    <tr><td>iv</td><td><b>Farmers’ lung</b></td><td><b>Actinomycetes-contaminated hay</b> acts as antigen</td></tr>
+    <tr><td>v</td><td><b>Polyarteritis nodosa (PAN)</b></td><td>Immune complexes against <b>hepatitis B antigen</b> → <b>systemic vasculitis</b></td></tr>
+    <tr><td>vi</td><td><b>Drug-induced vasculitis</b></td><td>The <b>drug</b> acts as antigen</td></tr>
+    <tr><td>vii</td><td><b>Reactive arthritis</b></td><td><b>Bacterial antigens</b></td></tr>
+    <tr><td>viii</td><td><b>Serum sickness</b></td><td>Response to various <b>foreign protein antigens</b></td></tr>
+    <tr><td>ix</td><td><b>Arthus reaction</b></td><td><b>Localized</b> immune complex disease presenting with <b>cutaneous vasculitis</b></td></tr>
+  </table>
+  <div class="box tip"><span class="bt">🧠 Connect the dots</span>Every Type III example ends in “-itis” at a <b>filter site</b>: GN (kidney), arthritis (joint), vasculitis (vessels: PAN, drugs, Arthus), serosa/systemic (SLE), lungs (farmers’ lung, an <i>inhaled</i> environmental antigen). Use Topic 13’s strainer picture.<br>Table 5.9 lists the <b>reaction types</b> of Type III as <b>serum sickness</b> (circulating) and <b>Arthus reaction</b> (local).</div>
+  <div class="box ana"><span class="bt">☕ Everyday picture</span><b>Farmers’ lung</b>: a farmer forks mouldy hay and breathes in clouds of actinomycete spores again and again. Antibody meets inhaled antigen in the lungs, causing cough and breathlessness hours later.</div>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s14" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 15 TYPE IV DEF ===== -->
+<section class="sec t4" id="s15" data-title="Type IV — definition & etiology" data-min="4">
+<div class="main">
+  <div class="sec-head"><div class="num">15</div><h2>Type IV: Delayed (Cell-mediated) — definition<div class="meta">p. 146 · ~4 min</div></h2><label class="donebox"><input type="checkbox" data-done="s15">Learnt</label></div>
+  <div class="def">Type IV reaction, or <b>delayed type hypersensitivity (DTH)</b>, is tissue injury by a <span class="hl">T cell-mediated immune response without formation of antibodies</span> (unlike Types I, II and III). It is a <b>slow and prolonged</b> response.</div>
+  <ul>
+    <li>Occurs about <b>24–48 hours</b> after exposure to the antigen; the effect is prolonged and may last <b>up to 14 days</b>.</li>
+  </ul>
+  <h4>Etiology &amp; pathogenesis</h4>
+  <ul>
+    <li>Involves <b>mast cells and basophils</b>, <b>macrophages</b> and <b>T cells (both CD4+ and CD8+)</b>.</li>
+    <li>Antigen may be <b>exogenous</b> (e.g., <b>mycobacteria, viruses, fungi</b>) or <b>endogenous</b> (e.g., <b>nucleus, collagen, myelin</b>).</li>
+    <li>Mechanism: either <b>classic DTH mediated by CD4+ T cells</b>, or <b>CD8+ T cell-mediated direct cytolysis</b> (Fig. 5.7D).</li>
+  </ul>
+  <div class="box ana"><span class="bt">☕ Everyday picture</span><b>Nickel allergy</b>: someone wears new cheap earrings on Monday and the rash only appears on <b>Tuesday or Wednesday</b>, then takes many days to settle. That delay and long tail is Type IV. No antibodies are involved: it is <b>T cells</b> slowly gathering and calling in macrophages.</div>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s15" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 16 TYPE IV MECH ===== -->
+<section class="sec t4" id="s16" data-title="Type IV — CD4+ classic DTH & CD8+ cytolysis" data-min="9">
+<div class="main">
+  <div class="sec-head"><div class="num">16</div><h2>Type IV — The two mechanisms<div class="meta">p. 146 · Fig. 5.7D · ~9 min</div></h2><label class="donebox"><input type="checkbox" data-done="s16">Learnt</label></div>
+  <div class="cols">
+    <div class="phase n4"><div class="ph" style="color:var(--t4)">1 · Classic DTH (CD4+ T cells)</div>
+      <p style="font-size:14px;margin:0 0 6px">Classically in response to microbes (<b>mycobacteria, viruses, fungi</b>). <b>Prototype:</b> intradermal injection of <b>purified protein derivative (PPD)</b>.</p>
+      <div class="flow">
+        <div class="node"><b>First exposure</b> (TB immunization, or contact with tubercular antigen)<small>naive CD4+ T cells recognise antigen on APCs (dendritic cells)</small></div><div class="arrow">↓</div>
+        <div class="node">APCs express <b>IL-12</b> → naive CD4+ become <b>T<sub>H</sub>1</b> and <b>T<sub>H</sub>17</b></div><div class="arrow">↓</div>
+        <div class="node">Some T<sub>H</sub>1 stay as <b>memory T cells for years</b></div><div class="arrow">↓</div>
+        <div class="node"><b>PPD given intracutaneously</b> to this previously exposed person (has some cell-mediated immunity)<small>memory T cells meet antigen on APCs and are activated</small></div><div class="arrow">↓</div>
+        <div class="node">Cytokines: <b>IL-12, IL-2, IFN-γ, TNF-α</b>, each with a distinct role</div><div class="arrow">↓</div>
+        <div class="node"><b>IFN-γ</b> (the most significant) <b>activates macrophages</b> → turns them into <b>epithelioid cells</b></div><div class="arrow">↓</div>
+        <div class="node" style="background:#f1faf4">Skin response after a <b>delay of 24–48 h</b> → hence “<b>delayed</b>” type hypersensitivity</div>
+      </div></div>
+    <div class="phase n4"><div class="ph" style="color:var(--t4)">2 · Direct CD8+ T cell-mediated cytolysis</div>
+      <p style="font-size:14px;margin:0 0 6px"><b>Sensitized CD8+ T (cytotoxic T) cells</b> kill antigen-bearing target cells <b>directly</b>.</p>
+      <div class="flow">
+        <div class="node">Antigen <b>recognised by CD8+ T cells</b></div><div class="arrow">↓</div>
+        <div class="node">They produce <b>perforins</b>, <b>granzymes</b> and other proteins</div><div class="arrow">↓</div>
+        <div class="node"><b>Perforins drill holes</b> in the target cell membrane</div><div class="arrow">↓</div>
+        <div class="node"><b>Granzymes</b> (proteolytic enzymes) <b>cleave caspases</b></div><div class="arrow">↓</div>
+        <div class="node" style="background:#f1faf4">Cell death by <b>apoptosis</b></div>
+        <div class="arrow">+</div>
+        <div class="node">CD8+ T cells also express <b>IFN-γ</b> → <b>inflammatory reaction</b> in some examples of DTH</div>
+      </div>
+      <div class="box ana" style="margin-top:10px;font-size:14.5px"><span class="bt">☕ Everyday picture</span><b>Perforin = hole-punch</b>, <b>granzyme = “self-destruct” note</b> pushed in through the hole. The cell quietly dismantles itself (apoptosis) instead of exploding.</div>
+    </div>
+  </div>
+  <div class="box ana"><span class="bt">☕ Everyday picture: the Mantoux (tuberculin) test</span>A small amount of PPD is injected into the forearm skin, and the patient is asked to <b>come back after 2–3 days</b>. If the body has met TB before, memory T cells wake up, call macrophages, and a <b>firm raised bump</b> forms by 48–72 h. The test is <i>designed around</i> the delay in DTH.</div>
+  <h3>Type I vs Type IV — two helper-T stories</h3>
+  <table class="mini">
+    <tr><th></th><th style="color:var(--t1)">Type I (immediate)</th><th style="color:var(--t4)">Type IV classic DTH (delayed)</th></tr>
+    <tr><td><b>Helper cell</b></td><td>T<sub>H</sub>2</td><td>T<sub>H</sub>1 (and T<sub>H</sub>17)</td></tr>
+    <tr><td><b>Key cytokines</b></td><td>IL-4, IL-5, IL-13</td><td>IL-12 → IFN-γ (also IL-2, TNF-α)</td></tr>
+    <tr><td><b>Final effector</b></td><td>IgE-coated mast cells &amp; basophils</td><td>Activated macrophages → epithelioid cells</td></tr>
+    <tr><td><b>Antibodies?</b></td><td>Yes (IgE)</td><td>No</td></tr>
+    <tr><td><b>Timing</b></td><td>15–30 min</td><td>24–48 h, lasts up to 14 days</td></tr>
+  </table>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s16" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 17 TYPE IV EX ===== -->
+<section class="sec t4" id="s17" data-title="Type IV — examples" data-min="5">
+<div class="main">
+  <div class="sec-head"><div class="num">17</div><h2>Examples of Type IV reaction<div class="meta">p. 146 · ~5 min</div></h2><label class="donebox"><input type="checkbox" data-done="s17">Learnt</label></div>
+  <table class="mini">
+    <tr><th style="width:34px">#</th><th style="width:230px">Example</th><th>Detail</th></tr>
+    <tr><td>i</td><td><b>Reaction against mycobacterial infection</b></td><td>e.g., <b>tuberculin reaction</b>, <b>granulomatous reaction in tuberculosis</b>, <b>leprosy</b> (Table 5.9: tuberculoid leprosy)</td></tr>
+    <tr><td>ii</td><td><b>Reaction against virally infected cells</b></td><td>CD8+ T cells kill virus-infected cells</td></tr>
+    <tr><td>iii</td><td><b>Reaction against organ transplantation</b></td><td>e.g., <b>transplant rejection</b>, <b>graft versus host reaction</b></td></tr>
+    <tr><td>iv</td><td><b>Contact dermatitis</b></td><td>On exposure to certain <b>chemicals</b>, e.g., <b>metals</b></td></tr>
+    <tr><td>v</td><td><b>Rheumatoid arthritis</b></td><td><b>Collagen</b> acts as self-antigen</td></tr>
+    <tr><td>vi</td><td><b>Multiple sclerosis</b></td><td><b>Myelin protein</b> as self-antigen</td></tr>
+    <tr><td>vii</td><td><b>Inflammatory bowel disease</b></td><td>May have either a <b>self-antigen</b> or <b>enteric bacteria</b></td></tr>
+  </table>
+  <div class="box tip"><span class="bt">🧠 Connect the dots: epithelioid cells → granuloma</span>Remember IFN-γ turning macrophages into <b>epithelioid cells</b> (Topic 16)? Clusters of these are what make the <b>granulomas of TB and leprosy</b>. That is why “granulomatous reaction” sits under Type IV.</div>
+  <div class="box warn"><span class="bt">⚠︎ Same disease, different type</span><b>Transplant:</b> <i>hyperacute</i> rejection = antibodies = <span class="tag tg2">Type II</span>; transplant rejection / GVHD = T cells = <span class="tag tg4">Type IV</span>.<br><b>Rheumatoid arthritis:</b> nuclear antigen = <span class="tag tg3">Type III</span>; collagen as self-antigen = <span class="tag tg4">Type IV</span>.</div>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s17" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 18 TABLE 5.9 ===== -->
+<section class="sec" id="s18" data-title="Table 5.9 — master comparison" data-min="9">
+<div class="main">
+  <div class="sec-head"><div class="num">18</div><h2>Table 5.9 — Comparing all four types<div class="meta">p. 142 · ~9 min · <i>tap a column heading to spotlight that type</i></div></h2><label class="donebox"><input type="checkbox" data-done="s18">Learnt</label></div>
+  <table class="master" id="master">
+    <thead><tr><th style="background:#f6f6f2;cursor:default">Feature</th><th class="c1" data-f="1">TYPE I</th><th class="c2" data-f="2">TYPE II</th><th class="c3" data-f="3">TYPE III</th><th class="c4" data-f="4">TYPE IV</th></tr></thead>
+    <tbody>
+      <tr><td class="rowh">1. Reaction type</td><td class="kx k1">Anaphylactic</td><td class="kx k2">Cytotoxic</td><td class="kx k3">i) Serum sickness<br>ii) Arthus reaction</td><td class="kx k4">Delayed type hypersensitivity (DTH)</td></tr>
+      <tr><td class="rowh">2. Definition</td><td class="kx k1">Rapidly developing immune response in a previously sensitized person</td><td class="kx k2">Reaction of humoral antibodies that attack cell surface antigens and cause cell lysis</td><td class="kx k3">Results from deposition of antigen–antibody complexes on tissues</td><td class="kx k4">T cell-mediated, slow and prolonged response</td></tr>
+      <tr><td class="rowh">3. Mediated by</td><td class="kx k1"><b>IgE</b> antibodies</td><td class="kx k2"><b>IgG, IgM</b> antibodies</td><td class="kx k3"><b>IgG, IgM</b> antibodies</td><td class="kx k4"><b>T cell</b>-mediated</td></tr>
+      <tr><td class="rowh">4. Etiologic factors</td><td class="kx k1">Genetic basis, pollutants, viral infections</td><td class="kx k2">Exposure to foreign antigens (drug metabolites, microbial products), self-antigens</td><td class="kx k3">Persistence of low-grade infection, environmental antigens, autoimmune process</td><td class="kx k4">Microbial antigens, self-antigens</td></tr>
+      <tr><td class="rowh">5. Pathogenesis</td><td class="kx k1">i) Formation of IgE antibodies<br>ii) Release of proinflammatory mediators</td><td class="kx k2">i) Opsonization and phagocytosis<br>ii) Antibody-dependent cellular cytotoxicity<br>iii) Antibody-mediated cellular dysfunction</td><td class="kx k3">i) Circulating immune complex-mediated cell injury<br>ii) Local immune complex injury (Arthus reaction)</td><td class="kx k4">i) Classic DTH mediated by CD4+ T cells<br>ii) Direct CD8+ T cell-mediated lysis</td></tr>
+      <tr><td class="rowh">6. Examples</td><td class="kx k1">i) Systemic anaphylaxis (administration of antisera and drugs, stings)<br>ii) Local anaphylaxis (hay fever, bronchial asthma, food allergies, cutaneous, angioedema)</td><td class="kx k2">i) Cytotoxic antibodies to blood cells (autoimmune haemolytic anaemia, transfusion reactions, erythroblastosis fetalis, ITP, leukopenia, drug-induced)<br>ii) Cytotoxic antibodies to tissue components (Graves’ disease, myasthenia gravis, male sterility, type I DM, hyperacute reaction against organ transplant, Goodpasture syndrome, RHD, pemphigus vulgaris)</td><td class="kx k3">i) Immune complex glomerulonephritis<br>ii) SLE<br>iii) Rheumatoid arthritis<br>iv) Farmers’ lung<br>v) PAN<br>vi) Drug-induced vasculitis<br>vii) Serum sickness<br>viii) Arthus reaction<br>ix) Reactive arthritis</td><td class="kx k4">i) Reaction against mycobacterial antigen (tuberculin reaction, tuberculosis, tuberculoid leprosy)<br>ii) Reaction against virus-infected cells<br>iii) Organ transplant reaction<br>iv) Contact dermatitis<br>v) Rheumatoid arthritis<br>vi) Multiple sclerosis<br>vii) Inflammatory bowel disease</td></tr>
+    </tbody>
+  </table>
+  <p class="src">Abbreviations: ITP = idiopathic (immune) thrombocytopenic purpura · RHD = rheumatic heart disease · SLE = systemic lupus erythematosus · PAN = polyarteritis nodosa · DTH = delayed type hypersensitivity · DM = diabetes mellitus.</p>
+  <div class="box tip"><span class="bt">🧠 How to read this table fast</span>Read <b>row 3</b> first: <b>E – GM – GM – T</b>. Then <b>row 5</b> gives the <b>number of mechanisms</b>: <b>2 – 3 – 2 – 2</b>. Row 4 is the “why” and row 6 is the “who”. Tap a column to spotlight one type and recite it top to bottom.</div>
+  <h3>Which type is it? A quick decision chart</h3>
+  <div class="flow">
+    <div class="node"><b>Are antibodies involved?</b></div>
+    <div class="cols" style="margin-top:8px">
+      <div class="flow" style="margin:0"><div class="arrow">NO ↓</div><div class="node n4"><b>Type IV</b> — T cells, 24–48 h<small>CD4+ → macrophages · CD8+ → perforin/granzyme</small></div></div>
+      <div class="flow" style="margin:0"><div class="arrow">YES ↓</div>
+        <div class="node">IgE on mast cells, reaction in minutes? → <span class="tag tg1">Type I</span></div><div class="arrow">otherwise IgG/IgM ↓</div>
+        <div class="node">Antibody binds antigen <b>fixed on a cell / tissue / receptor</b>? → <span class="tag tg2">Type II</span></div><div class="arrow">↓</div>
+        <div class="node">Ag–Ab <b>complexes form, float, deposit</b> (filters, skin)? → <span class="tag tg3">Type III</span></div></div>
+    </div>
+  </div>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s18" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 19 SUMMARY ===== -->
+<section class="sec" id="s19" data-title="Summary box (p. 146)" data-min="6">
+<div class="main">
+  <div class="sec-head"><div class="num">19</div><h2>Summary — the book’s box in plain words<div class="meta">p. 146 · ~6 min</div></h2><label class="donebox"><input type="checkbox" data-done="s19">Learnt</label></div>
+  <ul>
+    <li>Hypersensitivity reactions are <b>injurious, exaggerated or misdirected immune responses</b> against <b>exogenous antigens, microbial antigens or self-antigens</b>.</li>
+    <li>They damage tissue through <b>antibody-mediated</b>, <b>immune complex-mediated</b> or <b>T cell-mediated</b> mechanisms, and underlie many <b>allergic, autoimmune, infectious and drug-related</b> disorders.</li>
+    <li>The <b>Gell and Coombs classification</b> is still the <b>standard framework</b>, with four mechanistic types: Type I is <b>IgE-mediated</b>, Types II and III are mainly <b>IgG/IgM-mediated</b>, and Type IV is <b>antibody-independent</b> and <b>T cell-mediated</b>. Individual diseases may show <b>overlapping mechanisms</b>.</li>
+  </ul>
+  <div class="cols">
+    <div class="phase n1"><div class="ph" style="color:var(--t1)">Type I</div><div style="font-size:14.5px">An immediate allergic reaction in a <b>previously sensitized</b> person. On re-exposure, the allergen <b>cross-links IgE</b> bound to Fc receptors on mast cells and basophils → rapid <b>degranulation</b> → histamine, leukotrienes, prostaglandins, PAF and cytokines are released. Symptoms appear <b>within minutes</b>, and a <b>late-phase reaction</b> may follow.<br><i>Examples:</i> systemic anaphylaxis, allergic rhinitis, bronchial asthma, urticaria, food allergies, cutaneous angioedema.</div></div>
+    <div class="phase n2"><div class="ph" style="color:var(--t2)">Type II</div><div style="font-size:14.5px">Caused by <b>IgG or IgM</b> directed against antigens on <b>cell surfaces, membranes, extracellular matrix or receptors</b>. Tissue injury comes from <b>complement-mediated lysis, opsonization and phagocytosis, ADCC</b>, or <b>receptor dysfunction</b>.<br><i>Examples:</i> autoimmune haemolytic anaemia, transfusion reactions, haemolytic disease of the newborn, ITP, Goodpasture syndrome, Graves’ disease, myasthenia gravis, pemphigus vulgaris.</div></div>
+    <div class="phase n3"><div class="ph" style="color:var(--t3)">Type III</div><div style="font-size:14.5px"><b>Circulating or locally formed</b> antigen–antibody immune complexes deposit in <b>vessel walls, glomeruli, joints, serosal surfaces or skin</b>. Complement activation and <b>neutrophil recruitment</b> produce inflammation, vasculitis, necrosis and organ injury.<br><i>Examples:</i> immune complex glomerulonephritis, SLE, serum sickness, Arthus reaction, polyarteritis nodosa, drug-induced vasculitis, some cases of reactive arthritis.</div></div>
+    <div class="phase n4"><div class="ph" style="color:var(--t4)">Type IV</div><div style="font-size:14.5px">Delayed-type hypersensitivity is <b>antibody-independent</b> and mediated by <b>sensitized T cells</b>. It usually develops <b>24–72 hours</b> after antigen exposure and sometimes persists for days. <b>CD4+</b> T cells drive cytokine-mediated <b>macrophage activation</b> and <b>granulomatous inflammation</b>. <b>CD8+</b> cytotoxic T cells kill antigen-bearing target cells through <b>perforin–granzyme</b> and related pathways.<br><i>Examples include</i> the tuberculin reaction… <span class="src">(the photo cuts off here; the rest are the Topic 17 examples)</span></div></div>
+  </div>
+  <div class="box warn"><span class="bt">⚠︎ Small number difference to notice</span>The main text (and Topic 2) gives Type IV onset as <b>24–48 h</b>. The summary box says <b>24–72 h</b>. Both come from your book. For a definition-style answer use <b>24–48 h</b>, which matches the chapter text and Table 5.9.</div>
+  <div class="box tip"><span class="bt">🧠 Diseases that appear in more than one place</span>
+    • <b>Penicillin</b>: Type I (anaphylaxis) · Type II (hapten on blood cells)<br>
+    • <b>Glomerulonephritis</b>: Type II (some forms, ADCC) · Type III (immune complex GN)<br>
+    • <b>Rheumatoid arthritis</b>: Type III (nuclear antigen) · Type IV (collagen)<br>
+    • <b>Transplant</b>: Type II (hyperacute rejection) · Type IV (rejection, GVHD)<br>
+    • <b>Viruses</b>: Type I (URTI as a concomitant factor) · Type IV (virus-infected cells)<br>
+    • <b>Drugs</b>: Type III (drug-induced vasculitis) as well as the above</div>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s19" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<!-- ===== 20 SELF TEST ===== -->
+<section class="sec" id="s20" data-title="Self-test flashcards" data-min="10">
+<div class="main">
+  <div class="sec-head"><div class="num">20</div><h2>Self-test — “Which type is it?”<div class="meta">~10 min · tap a card to flip it</div></h2><label class="donebox"><input type="checkbox" data-done="s20">Learnt</label></div>
+  <p>Say the type <b>out loud</b> before flipping. Write a ✓ or ✗ on each card with your Pencil. When every card gets a ✓, this chapter is done.</p>
+  <div class="cards" id="cards"></div>
+  <h3>Explain it back (no peeking)</h3>
+  <ol>
+    <li>Why is Type IV called “delayed”? Explain it using the Mantoux test.</li>
+    <li>What is the difference between how Type II and Type III damage tissue? Use the sniper and mud-splatter pictures.</li>
+    <li>Why do small and intermediate immune complexes do more damage than large ones?</li>
+    <li>List the preformed and the newly made mast cell mediators, then the 7 effects.</li>
+    <li>Give one example each of Type II antibodies that <i>block</i> a receptor and that <i>stimulate</i> one.</li>
+    <li>What are the three etiologic factors for Type I?</li>
+  </ol>
+</div>
+<div class="margin"><div class="mlabel">My notes</div><textarea data-note="s20" placeholder="Type here…"></textarea><div class="hint">Lined space for handwriting ↓</div></div>
+</section>
+
+<p style="text-align:center;color:var(--faint);font-size:13px;margin:10px 0 0">Made with care for exam prep · source: the six textbook pages you shared (pp. 141–146)</p>
+</div></div>
+
+<script>
+(function(){
+"use strict";
+const KEY = "hypersens_guide_v1";
+const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+const page = $("#page"), stage = $("#stage"), ink = $("#ink"), penLayer = $("#penLayer"), hlLayer = $("#hlLayer");
+const SVGNS = "http://www.w3.org/2000/svg";
+
+/* ---------- state ---------- */
+let state = {strokes:[], done:{}, notes:{}, prefs:{margin:true, finger:false, mouse:false}};
+let storageOK = true;
+try { const emb = JSON.parse(document.getElementById("embedded").textContent); if(emb && emb.strokes){ state=Object.assign(state,emb); state.prefs=Object.assign({margin:true,finger:false,mouse:false},emb.prefs||{}); } } catch(e){}
+try { const raw = localStorage.getItem(KEY); if (raw) { const s = JSON.parse(raw); state = Object.assign(state, s); state.prefs = Object.assign({margin:true,finger:false,mouse:false}, s.prefs||{}); } }
+catch(e){ storageOK = false; }
+let saveT = null;
+function save(){
+  clearTimeout(saveT);
+  saveT = setTimeout(()=>{
+    try { localStorage.setItem(KEY, JSON.stringify(state)); storageOK = true;
+      $("#saveNote").textContent = "Auto-saved on this device · " + new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}); }
+    catch(e){ storageOK = false; $("#saveNote").textContent = "⚠︎ This browser isn’t letting the page save. Use “Save a backup” so nothing is lost."; }
+  }, 350);
+}
+function ask(text){ return new Promise(res=>{ $("#mText").textContent=text; $("#modal").style.display="block"; $("#mscrim").classList.add("on");
+  const done=v=>{ $("#modal").style.display="none"; $("#mscrim").classList.remove("on"); $("#mYes").onclick=$("#mNo").onclick=$("#mscrim").onclick=null; res(v); };
+  $("#mYes").onclick=()=>done(true); $("#mNo").onclick=()=>done(false); $("#mscrim").onclick=()=>done(false); }); }
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),1800); }
+
+/* ---------- flashcards ---------- */
+const CARDS = [
+ ["Systemic anaphylaxis after penicillin injection","1","IgE on mast cells; drug as allergen"],
+ ["Bee / wasp sting collapse","1","Systemic anaphylaxis"],
+ ["Reaction to anti-tetanus serum (ATS)","1","Antisera → systemic anaphylaxis"],
+ ["Hay fever","1","Local anaphylaxis: pollen, conjunctiva + nose"],
+ ["Bronchial asthma (house dust)","1","Local anaphylaxis: inhaled allergen"],
+ ["Allergy to eggs / fish / cow’s milk","1","Food allergy: local anaphylaxis"],
+ ["Urticaria: wheal & flare","1","Cutaneous anaphylaxis"],
+ ["Angioedema (autosomal dominant)","1","Laryngeal, eyelid, lip, tongue oedema"],
+ ["Autoimmune haemolytic anaemia","2","Autoantibody on RBC; direct Coombs +"],
+ ["Mismatched blood transfusion","2","Antibodies vs donor RBCs"],
+ ["Erythroblastosis fetalis","2","Maternal isoantibodies cross placenta"],
+ ["ITP","2","Autoantibodies destroy platelets"],
+ ["Agranulocytosis","2","Autoantibodies to leucocytes"],
+ ["Methyldopa / rifampicin cell destruction","2","Drug acts as hapten on blood cells"],
+ ["Graves’ disease","2","Stimulatory Ab to TSH receptor"],
+ ["Myasthenia gravis","2","Ab blocks ACh receptors → weakness"],
+ ["Male sterility (anti-sperm Ab)","2","Impaired motility + injury"],
+ ["Type 1 diabetes mellitus","2","Islet cell autoantibodies"],
+ ["Pernicious anaemia","2","Ab against intrinsic factor"],
+ ["Hyperacute graft rejection","2","Antibodies vs donor antigen"],
+ ["Goodpasture syndrome","2","Anti-BM of glomeruli + alveoli"],
+ ["Rheumatic heart disease","2","Anti-streptococcal Ab → carditis, arthritis"],
+ ["Pemphigus vulgaris","2","Ab vs epidermal cadherin → bullae"],
+ ["Post-streptococcal glomerulonephritis","3","Immune complex GN"],
+ ["SLE","3","Nuclear Ag; anti-nuclear & anti-DNA Ab"],
+ ["Farmers’ lung","3","Actinomycetes in mouldy hay"],
+ ["Polyarteritis nodosa","3","Complexes with hepatitis B Ag → vasculitis"],
+ ["Drug-induced vasculitis","3","Drug acts as antigen"],
+ ["Serum sickness","3","Foreign protein antigens; circulating"],
+ ["Arthus reaction","3","Local complexes; necrosis in 3–8 h"],
+ ["Reactive arthritis","3","Bacterial antigens"],
+ ["Mantoux / tuberculin test","4","Classic CD4+ DTH, 24–48 h"],
+ ["Granuloma in TB / tuberculoid leprosy","4","IFN-γ → epithelioid cells"],
+ ["Nickel earring rash","4","Contact dermatitis (metals)"],
+ ["Graft rejection / GVHD","4","T cell-mediated"],
+ ["Multiple sclerosis","4","Myelin protein as self-antigen"],
+ ["Inflammatory bowel disease","4","Self-antigen or enteric bacteria"],
+ ["Killing virus-infected cells","4","CD8+: perforin + granzyme"],
+ ["Rheumatoid arthritis","34","Type III (nuclear Ag) AND Type IV (collagen)"],
+ ["Glomerulonephritis","23","Type II (some forms) AND Type III (immune complex)"]
+];
+const names = {"1":"Type I","2":"Type II","3":"Type III","4":"Type IV","34":"Type III + IV","23":"Type II + III"};
+const cardsEl = $("#cards");
+CARDS.forEach(c=>{
+  const d = document.createElement("div"); d.className="flip";
+  const cls = c[1]==="34" ? "y34" : c[1]==="23" ? "y2" : "y"+c[1];
+  d.innerHTML = `<div class="fi"><div class="fa">${c[0]}<small>tap to flip</small></div><div class="fb ${cls}"><b>${names[c[1]]}</b>${c[2]}</div></div>`;
+  d.addEventListener("click", ()=>d.classList.toggle("on"));
+  cardsEl.appendChild(d);
+});
+
+/* ---------- master table spotlight ---------- */
+$$("#master thead th[data-f]").forEach(th=>th.addEventListener("click",()=>{
+  const m=$("#master"), f="f"+th.dataset.f, had=m.classList.contains(f);
+  m.classList.remove("f1","f2","f3","f4"); if(!had) m.classList.add(f);
+}));
+
+/* ---------- checklist / progress ---------- */
+const sections = $$("section.sec[data-min]");
+const drList = $("#drList");
+const typeColor = id => { const s=$("#"+id); return s.classList.contains("t1")?"var(--t1)":s.classList.contains("t2")?"var(--t2)":s.classList.contains("t3")?"var(--t3)":s.classList.contains("t4")?"var(--t4)":"var(--accent)"; };
+sections.forEach(s=>{
+  const row = document.createElement("div"); row.className="dr-item"; row.dataset.id=s.id;
+  row.innerHTML = `<input type="checkbox" data-done="${s.id}"><i class="dot" style="background:${typeColor(s.id)}"></i><a href="#${s.id}">${s.dataset.title}</a><small>${s.dataset.min}m</small>`;
+  drList.appendChild(row);
+});
+// hero has no head checkbox: map it via drawer only
+function syncChecks(){
+  $$("input[data-done]").forEach(cb=>{ cb.checked = !!state.done[cb.dataset.done]; const lb=cb.closest(".donebox"); if(lb) lb.classList.toggle("checked", cb.checked); });
+  $$(".dr-item").forEach(r=>r.classList.toggle("done", !!state.done[r.dataset.id]));
+  updateProgress();
+}
+document.addEventListener("change", e=>{
+  const cb = e.target; if(!cb.matches || !cb.matches("input[data-done]")) return;
+  state.done[cb.dataset.done] = cb.checked; save(); syncChecks();
+  if(cb.checked) toast("Nice! ✓ " + ($("#"+cb.dataset.done).dataset.title));
+});
+$$("#drList a").forEach(a=>a.addEventListener("click", e=>{ e.preventDefault(); closeDrawer(); const t=$(a.getAttribute("href")); window.scrollTo({top: t.getBoundingClientRect().top + window.scrollY - 128, behavior:"smooth"}); }));
+
+const QUOTES = {
+  start:[["Well begun is half done.","Aristotle"],["A journey of a thousand miles begins with a single step.","Lao Tzu"]],
+  long:[["It does not matter how slowly you go as long as you do not stop.","Confucius"],["Little by little, one travels far.","Proverb"]],
+  mid:[["Halfway there. The hard mechanisms are behind you; the examples are the fun part.",""],["The good physician treats the disease; the great physician treats the patient who has the disease.","William Osler"]],
+  short:[["Almost there. One more push and Gell & Coombs are yours.",""],["Energy and persistence conquer all things.","Benjamin Franklin"]],
+  last:[["The last few minutes are the ones you’ll remember in the exam. Finish strong.",""],["Just the final stretch left. You’ve got this.",""]],
+  done:[["Wherever the art of medicine is loved, there is also a love of humanity.","Hippocrates"],["Chapter conquered. Rest, then revise with the flashcards tomorrow.",""]]
+};
+const pick = arr => arr[Math.floor((Date.now()/60000)/7) % arr.length];
+function fmt(m){ if(m<=0) return "0 min"; const h=Math.floor(m/60), mm=m%60; return (h? h+" h ":"") + (mm? mm+" min":""); }
+function updateProgress(){
+  const total = sections.reduce((a,s)=>a+ +s.dataset.min,0);
+  const left = sections.reduce((a,s)=>a+(state.done[s.id]?0:+s.dataset.min),0);
+  const nDone = sections.filter(s=>state.done[s.id]).length;
+  const pct = Math.round(100*(total-left)/total);
+  $("#ringArc").setAttribute("stroke-dashoffset", (150.8*(1-pct/100)).toFixed(1));
+  $("#ringPct").textContent = pct+"%";
+  $("#drBar").style.width = pct+"%";
+  $("#drSub").textContent = `${nDone} of ${sections.length} topics done · about ${fmt(left)} left of ${fmt(total)}`;
+  $("#timeLine").innerHTML = left>0 ? `⏱ About <b>${fmt(left)}</b> to go · ${nDone}/${sections.length} topics done` : `🎉 <b>All done!</b> ${sections.length}/${sections.length} topics`;
+  let b = left===0?"done": nDone===0?"start": left>75?"long": left>35?"mid": left>12?"short":"last";
+  const q = pick(QUOTES[b]); $("#quoteLine").textContent = "“"+q[0]+"”" + (q[1]? " — "+q[1] : "");
+}
+
+/* ---------- typed notes ---------- */
+$$("textarea[data-note]").forEach(t=>{
+  t.value = state.notes[t.dataset.note] || "";
+  t.addEventListener("input", ()=>{ state.notes[t.dataset.note]=t.value; save(); });
+});
+
+/* ---------- drawer ---------- */
+function openDrawer(){ $("#drawer").classList.add("open"); $("#scrim").classList.add("on"); }
+function closeDrawer(){ $("#drawer").classList.remove("open"); $("#scrim").classList.remove("on"); }
+$("#openList").onclick = openDrawer; $("#scrim").onclick = closeDrawer;
+
+/* ---------- layout / scaling ---------- */
+const FULL=1080, NARROW=750; let scale=1;
+function layout(){
+  document.body.classList.toggle("nomargin", !state.prefs.margin);
+  const pw = state.prefs.margin ? FULL : NARROW;
+  const vw = document.documentElement.clientWidth;
+  scale = Math.min(state.prefs.margin ? 1.15 : 1.35, (vw-12)/pw);
+  page.style.transform = `scale(${scale})`;
+  stage.style.width = (pw*scale)+"px";
+  stage.style.height = (page.offsetHeight*scale)+"px";
+  ink.setAttribute("width", FULL); ink.setAttribute("height", page.offsetHeight);
+}
+window.addEventListener("resize", layout);
+if (window.ResizeObserver) new ResizeObserver(layout).observe(page);
+
+/* ---------- INK ---------- */
+let tool = "pen", color = "#272a31", drawing = null, undoStack = [];
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+function pathD(pts){
+  if(pts.length===1){ const p=pts[0]; return `M${p[0]} ${p[1]} l0.01 0`; }
+  let d=`M${pts[0][0]} ${pts[0][1]}`;
+  for(let i=1;i<pts.length-1;i++){ const mx=((pts[i][0]+pts[i+1][0])/2).toFixed(1), my=((pts[i][1]+pts[i+1][1])/2).toFixed(1); d+=` Q${pts[i][0]} ${pts[i][1]} ${mx} ${my}`; }
+  const l=pts[pts.length-1]; d+=` L${l[0]} ${l[1]}`; return d;
+}
+function makeEl(s){
+  const el=document.createElementNS(SVGNS,"path");
+  el.setAttribute("fill","none"); el.setAttribute("stroke-linecap","round"); el.setAttribute("stroke-linejoin","round");
+  el.setAttribute("stroke", s.c); el.setAttribute("stroke-width", s.w);
+  if(s.t==="hl"){ el.setAttribute("stroke-opacity","0.42"); el.setAttribute("stroke-linecap","butt"); }
+  el.setAttribute("d", pathD(s.p)); s._el = el;
+  (s.t==="hl"?hlLayer:penLayer).appendChild(el); return el;
+}
+function renderAll(){ penLayer.innerHTML=""; hlLayer.innerHTML=""; state.strokes.forEach(makeEl); }
+function toPage(cx,cy){ const r=page.getBoundingClientRect(); return [ +((cx-r.left)/scale).toFixed(1), +((cy-r.top)/scale).toFixed(1) ]; }
+const INTERACTIVE = "textarea,input,button,label,a,.flip,#master thead th";
+
+function begin(cx,cy,force){
+  const p = toPage(cx,cy);
+  if(tool==="eraser"){ drawing={erase:true, removed:[]}; eraseAt(p); return; }
+  const w = tool==="hl" ? 16 : (2.1 + (force? force*1.6 : 0.6));
+  const s = {t: tool==="hl"?"hl":"pen", c: tool==="hl" ? "#ffd84d" : color, w:+w.toFixed(2), p:[p]};
+  makeEl(s); drawing = s;
+}
+function move(cx,cy){
+  if(!drawing) return; const p=toPage(cx,cy);
+  if(drawing.erase){ eraseAt(p); return; }
+  const last=drawing.p[drawing.p.length-1]; if(Math.hypot(p[0]-last[0],p[1]-last[1])<1.2) return;
+  drawing.p.push(p); drawing._el.setAttribute("d", pathD(drawing.p));
+}
+function end(){
+  if(!drawing) return;
+  if(drawing.erase){ if(drawing.removed.length){ undoStack.push({type:"erase", items:drawing.removed}); save(); } }
+  else { state.strokes.push(drawing); undoStack.push({type:"add", s:drawing}); save(); }
+  drawing=null;
+}
+function eraseAt(p){
+  const R = 14;
+  for(let i=state.strokes.length-1;i>=0;i--){
+    const s=state.strokes[i];
+    if(s.p.some(q=>Math.abs(q[0]-p[0])<R && Math.abs(q[1]-p[1])<R)){
+      s._el && s._el.remove(); drawing.removed.push({s, i}); state.strokes.splice(i,1);
+    }
+  }
+}
+function undo(){
+  const a=undoStack.pop(); if(!a){ toast("Nothing to undo"); return; }
+  if(a.type==="add"){ const i=state.strokes.indexOf(a.s); if(i>-1){ state.strokes.splice(i,1); a.s._el&&a.s._el.remove(); } }
+  else if(a.type==="erase"){ a.items.slice().reverse().forEach(o=>{ state.strokes.splice(Math.min(o.i,state.strokes.length),0,o.s); }); renderAll(); }
+  else if(a.type==="clear"){ state.strokes=a.items; renderAll(); }
+  save();
+}
+
+// iPad / touch: Pencil always writes; finger writes only if enabled
+let touchId = null;
+page.addEventListener("touchstart", e=>{
+  if(touchId!==null) return;
+  const t=e.changedTouches[0];
+  if(e.target.closest(INTERACTIVE)) return;
+  const stylus = t.touchType==="stylus";
+  if(!(stylus || state.prefs.finger)) return;
+  if(e.touches.length>1) return;
+  e.preventDefault(); touchId=t.identifier; begin(t.clientX,t.clientY,t.force||0);
+},{passive:false});
+page.addEventListener("touchmove", e=>{
+  if(touchId===null) return;
+  for(const t of e.changedTouches){ if(t.identifier===touchId){ e.preventDefault(); move(t.clientX,t.clientY); } }
+},{passive:false});
+const tEnd = e=>{ if(touchId===null) return; for(const t of e.changedTouches){ if(t.identifier===touchId){ touchId=null; end(); } } };
+page.addEventListener("touchend", tEnd); page.addEventListener("touchcancel", tEnd);
+
+// mouse / desktop pen
+page.addEventListener("pointerdown", e=>{
+  if(e.pointerType==="touch") return;
+  if(isIOS && e.pointerType==="pen") return; // handled by touch events
+  if(e.pointerType==="mouse" && !state.prefs.mouse) return;
+  if(e.target.closest(INTERACTIVE)) return;
+  e.preventDefault(); page.setPointerCapture(e.pointerId); begin(e.clientX,e.clientY,e.pressure&&e.pointerType==="pen"?e.pressure:0);
+});
+page.addEventListener("pointermove", e=>{ if(drawing && e.pointerType!=="touch" && !(isIOS&&e.pointerType==="pen")) move(e.clientX,e.clientY); });
+page.addEventListener("pointerup", e=>{ if(e.pointerType!=="touch" && !(isIOS&&e.pointerType==="pen")) end(); });
+
+/* ---------- dock ---------- */
+function setTool(t){ tool=t; $("#tPen").classList.toggle("on",t==="pen"); $("#tHl").classList.toggle("on",t==="hl"); $("#tEr").classList.toggle("on",t==="eraser");
+  $$(".dk[data-col]").forEach(b=>b.classList.toggle("on", t==="pen" && b.dataset.col===color)); }
+$("#tPen").onclick=()=>setTool("pen"); $("#tHl").onclick=()=>setTool("hl"); $("#tEr").onclick=()=>setTool("eraser");
+$$(".dk[data-col]").forEach(b=>b.onclick=()=>{ color=b.dataset.col; setTool("pen"); });
+$("#tUndo").onclick=undo;
+function syncPrefs(){
+  $("#tFinger").classList.toggle("on", state.prefs.finger);
+  $("#mDrawState").textContent = state.prefs.mouse ? "on" : "off";
+  $("#mMarginState").textContent = state.prefs.margin ? "shown" : "hidden";
+}
+$("#tFinger").onclick=()=>{ state.prefs.finger=!state.prefs.finger; syncPrefs(); save(); toast(state.prefs.finger? "Finger now draws (use two fingers to scroll)" : "Finger scrolls · Pencil draws"); };
+$("#tMore").onclick=e=>{ e.stopPropagation(); $("#menu").classList.toggle("on"); };
+document.addEventListener("click", e=>{ if(!e.target.closest("#menu") && !e.target.closest("#tMore")) $("#menu").classList.remove("on"); });
+$("#mDraw").onclick=()=>{ state.prefs.mouse=!state.prefs.mouse; syncPrefs(); save(); };
+$("#mMargin").onclick=()=>{ state.prefs.margin=!state.prefs.margin; syncPrefs(); layout(); save(); };
+$("#mClearInk").onclick=async()=>{ if(!state.strokes.length){toast("No handwriting yet");return;} $("#menu").classList.remove("on"); if(await ask("Erase ALL handwriting? You can still undo right after.")){ undoStack.push({type:"clear", items:state.strokes}); state.strokes=[]; renderAll(); save(); } };
+$("#mReset").onclick=async()=>{ $("#menu").classList.remove("on"); if(await ask("Untick all topics and clear typed notes? Handwriting stays.")){ state.done={}; state.notes={}; $$("textarea[data-note]").forEach(t=>t.value=""); syncChecks(); save(); } };
+$("#mPrint").onclick=()=>{ $("#menu").classList.remove("on"); setTimeout(()=>window.print(),150); };
+const inFrame = (()=>{ try{ return window.self!==window.top; }catch(e){ return true; } })();
+let dl = null;
+if (window.claude && typeof window.claude.use==="function") { window.claude.use("downloads").then(d=>{ dl=d; }).catch(()=>{}); }
+function today(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function plain(){ return {app:KEY, savedAt:new Date().toISOString(), strokes:state.strokes.map(s=>({t:s.t,c:s.c,w:s.w,p:s.p})), done:state.done, notes:state.notes, prefs:state.prefs}; }
+async function offer(filename, text, mime){
+  $("#menu").classList.remove("on");
+  if (dl) { try { await dl.save({filename, data:text}); toast("Saved ✓"); } catch(e){ toast(e && e.code==="declined" ? "Download cancelled" : "Couldn’t save here. Try in Safari"); } return; }
+  if (inFrame) { toast("Downloads aren’t allowed in this view. Open the page in Safari"); return; }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:mime})); a.download=filename;
+  document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},1500); toast("Downloaded ✓");
+}
+$("#mExport").onclick=()=>offer("hypersensitivity-notes-"+today()+".json", JSON.stringify(plain()), "application/json");
+$("#mHtml").onclick=()=>{
+  const c=document.documentElement.cloneNode(true);
+  c.querySelector("#penLayer").innerHTML=""; c.querySelector("#hlLayer").innerHTML="";
+  c.querySelectorAll(".flip.on").forEach(x=>x.classList.remove("on"));
+  c.querySelectorAll(".drawer.open,.scrim.on,.menu.on,.toast.on").forEach(x=>x.classList.remove("open","on"));
+  c.querySelector("#page").removeAttribute("style"); c.querySelector("#stage").removeAttribute("style");
+  c.querySelector("#embedded").textContent = JSON.stringify(plain()).replace(/</g,"\\u003c");
+  offer("hypersensitivity-annotated-"+today()+".html", "<!DOCTYPE html>\n"+c.outerHTML, "text/html");
+};
+if (inFrame) { $("#mPrint").style.display="none"; }
+$("#mImport").onclick=()=>$("#fileIn").click();
+$("#fileIn").onchange=e=>{
+  const f=e.target.files[0]; if(!f) return; const r=new FileReader();
+  r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.strokes) throw 0;
+      state.strokes=d.strokes; state.done=d.done||{}; state.notes=d.notes||{}; if(d.prefs) state.prefs=Object.assign(state.prefs,d.prefs);
+      $$("textarea[data-note]").forEach(t=>t.value=state.notes[t.dataset.note]||""); renderAll(); syncChecks(); syncPrefs(); layout(); save(); toast("Notes restored ✓"); }
+    catch(err){ toast("That file isn’t a notes backup"); } };
+  r.readAsText(f); e.target.value="";
+};
+
+/* ---------- init ---------- */
+renderAll(); syncChecks(); syncPrefs(); setTool("pen"); layout();
+setTimeout(layout, 300);
+if(!storageOK) $("#saveNote").textContent="⚠︎ This browser isn’t letting the page save. Use “Save a backup” so nothing is lost.";
+})();
+</script>
+</body>
+</html>
